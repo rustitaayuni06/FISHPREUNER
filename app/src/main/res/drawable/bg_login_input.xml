@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Latar belakang kotak input Email dan Kata Sandi -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Warna dasar kotak input -->
+    <solid android:color="#FFFFFF" />
+
+    <!-- Garis tepi tipis berwarna abu-abu -->
+    <stroke
+        android:width="1dp"
+        android:color="#D5DCE5" />
+
+    <!-- Sudut kotak dibuat membulat -->
+    <corners android:radius="12dp" />
+
+</shape>

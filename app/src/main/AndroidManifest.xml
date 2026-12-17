@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FISHPREUNER"
+        android:usesCleartextTraffic="true">
+
+        <!-- Dashboard Konsumen -->
+        <activity
+            android:name=".DashboardKonsumenActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ProfilKonsumenActivity"
+            android:exported="false" />
+
+        <!-- Dashboard UMKM -->
+        <activity
+            android:name=".DashboardUmkmActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ProdukUmkmActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DetailProdukUmkmActivity"
+            android:exported="false" />
+
+        <!-- Autentikasi -->
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".IntroActivity"
+            android:exported="false" />
+
+        <!-- Halaman Utama -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- Pengelolaan Produk UMKM -->
+        <activity
+            android:name=".TambahProdukUmkmActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EditProdukUmkmActivity"
+            android:exported="false" />
+
+        <!-- Pesanan dan Profil UMKM -->
+        <activity
+            android:name=".PesananUmkmActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ProfilUmkmActivity"
+            android:exported="false" />
+
+        <!-- Stok dan Batch Produk -->
+        <activity
+            android:name=".StokUmkmActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KelolaBatchActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".LokasiUmkmActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TambahBatchActivity"
+            android:exported="false" />
+
+        <!-- Informasi Aplikasi -->
+        <activity
+            android:name=".TentangFishpreunerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TimPengembangActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

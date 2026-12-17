@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Latar kotak stok tersedia dengan sudut membulat. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#E8FAEF"/>
+    <corners android:radius="12dp"/>
+</shape>

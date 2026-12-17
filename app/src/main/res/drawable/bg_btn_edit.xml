@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tombol Edit dengan latar biru muda. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#D7E4FF"/>
+    <corners android:radius="18dp"/>
+</shape>

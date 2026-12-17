@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="22dp"
+    android:background="@drawable/bg_dialog_success">
+
+    <!-- Tombol tutup popup -->
+    <TextView
+        android:id="@+id/btnTutupPopup"
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:gravity="end|center_vertical"
+        android:text="×"
+        android:textColor="#64748B"
+        android:textSize="26sp" />
+
+    <!-- Ikon sukses -->
+    <TextView
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:gravity="center"
+        android:background="@drawable/bg_success_circle"
+        android:text="✓"
+        android:textColor="#FFFFFF"
+        android:textSize="40sp"
+        android:textStyle="bold" />
+
+    <!-- Judul popup -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="Pendaftaran Berhasil!"
+        android:textColor="#0D2748"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <!-- Pesan popup -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="Selamat! Akun FISHPREUNER Anda berhasil dibuat. Silakan masuk menggunakan email dan kata sandi yang telah didaftarkan."
+        android:textColor="#64748B"
+        android:textSize="13sp"
+        android:lineSpacingExtra="4dp" />
+
+    <!-- Tombol menuju Login -->
+    <Button
+        android:id="@+id/btnLoginSekarang"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="22dp"
+        android:backgroundTint="#0D2748"
+        android:text="Login Sekarang"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:elevation="0dp" />
+
+    <!-- Pesan sambutan -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="Selamat datang di FISHPREUNER!"
+        android:textColor="#00796B"
+        android:textSize="12sp" />
+
+</LinearLayout>

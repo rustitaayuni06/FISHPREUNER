@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7FAFC"
+    android:fillViewport="true"
+    android:scrollbars="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="32dp">
+
+        <!-- Header dan logo aplikasi -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="Logo FISHPREUNER"
+                    android:src="@drawable/logo_fishpreuner" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="FISHPREUNER"
+                    android:textColor="#0D2748"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnMasukAtas"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_alignParentEnd="true"
+                android:gravity="center"
+                android:text="Masuk"
+                android:textColor="#00796B"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </RelativeLayout>
+
+        <!-- Judul halaman -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Buat Akun Baru"
+            android:textColor="#0D2748"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Lengkapi data berikut untuk mulai menggunakan FISHPREUNER."
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+        <!-- Input nama lengkap -->
+        <TextView
+            style="@style/RegisterLabel"
+            android:text="Nama Lengkap" />
+
+        <EditText
+            android:id="@+id/edtNamaRegister"
+            style="@style/RegisterInput"
+            android:hint="Masukkan nama lengkap"
+            android:inputType="textPersonName"
+            android:maxLength="100" />
+
+        <!-- Input email -->
+        <TextView
+            style="@style/RegisterLabel"
+            android:text="Email" />
+
+        <EditText
+            android:id="@+id/edtEmailRegister"
+            style="@style/RegisterInput"
+            android:hint="Masukkan alamat email"
+            android:inputType="textEmailAddress"
+            android:maxLength="100" />
+
+        <!-- Input nomor telepon -->
+        <TextView
+            style="@style/RegisterLabel"
+            android:text="Nomor Telepon (Opsional)" />
+
+        <EditText
+            android:id="@+id/edtTeleponRegister"
+            style="@style/RegisterInput"
+            android:hint="Masukkan nomor telepon"
+            android:inputType="phone"
+            android:maxLength="20" />
+
+        <!-- Data khusus UMKM -->
+        <LinearLayout
+            android:id="@+id/layoutDataUmkm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/RegisterLabel"
+                android:text="Nama Usaha" />
+
+            <EditText
+                android:id="@+id/edtNamaUsaha"
+                style="@style/RegisterInput"
+                android:hint="Masukkan nama usaha"
+                android:inputType="textCapWords"
+                android:maxLength="150" />
+
+            <TextView
+                style="@style/RegisterLabel"
+                android:text="Alamat Usaha" />
+
+            <EditText
+                android:id="@+id/edtAlamatUsaha"
+                style="@style/RegisterInput"
+                android:hint="Masukkan alamat usaha"
+                android:gravity="top|start"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:paddingTop="12dp" />
+
+            <TextView
+                style="@style/RegisterLabel"
+                android:text="Deskripsi Usaha (Opsional)" />
+
+            <EditText
+                android:id="@+id/edtDeskripsiUsaha"
+                style="@style/RegisterInput"
+                android:hint="Ceritakan usaha Anda"
+                android:gravity="top|start"
+                android:inputType="textMultiLine"
+                android:minLines="3"
+                android:paddingTop="12dp" />
+
+        </LinearLayout>
+
+        <!-- Input kata sandi -->
+        <TextView
+            style="@style/RegisterLabel"
+            android:text="Kata Sandi" />
+
+        <EditText
+            android:id="@+id/edtPasswordRegister"
+            style="@style/RegisterInput"
+            android:hint="Minimal 8 karakter"
+            android:inputType="textPassword" />
+
+        <!-- Input konfirmasi kata sandi -->
+        <TextView
+            style="@style/RegisterLabel"
+            android:text="Konfirmasi Kata Sandi" />
+
+        <EditText
+            android:id="@+id/edtKonfirmasiRegister"
+            style="@style/RegisterInput"
+            android:hint="Masukkan ulang kata sandi"
+            android:inputType="textPassword" />
+
+        <!-- Pilihan jenis akun -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Daftar Sebagai"
+            android:textColor="#0D2748"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgJenisAkun"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbKonsumenRegister"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:buttonTint="#00796B"
+                android:text="Konsumen"
+                android:textColor="#0D2748"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbUmkmRegister"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="#00796B"
+                android:text="UMKM"
+                android:textColor="#0D2748"
+                android:textSize="14sp" />
+
+        </RadioGroup>
+
+        <!-- Tombol daftar -->
+        <Button
+            android:id="@+id/btnDaftarRegister"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="22dp"
+            android:backgroundTint="#00796B"
+            android:text="Daftar"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- Navigasi kembali ke login -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sudah punya akun? "
+                android:textColor="#64748B"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnMasukBawah"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Masuk"
+                android:textColor="#00796B"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

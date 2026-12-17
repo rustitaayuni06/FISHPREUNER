@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F8FA">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:background="#0D2748">
+
+        <ImageView
+            android:id="@+id/btnKembaliTambahProduk"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:padding="5dp"
+            android:src="@drawable/ic_arrow_back_24"
+            android:background="@drawable/bg_logo_circle"
+            android:contentDescription="Kembali"
+            app:tint="#FFFFFF"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="Edit produk"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:background="@drawable/bg_produk_search">
+
+                <!-- Upload foto -->
+                <LinearLayout
+                    android:id="@+id/btnPilihFotoProduk"
+                    android:layout_width="match_parent"
+                    android:layout_height="125dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_upload_foto"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/imgPreviewProduk"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/ic_upload_foto"
+                        android:scaleType="centerInside"
+                        android:contentDescription="Foto produk"
+                        app:tint="#2890C0"/>
+                </LinearLayout>
+
+                <!-- Nama produk -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Nama Produk"
+                    android:textColor="#172B4D"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
+
+                <EditText
+                    android:id="@+id/edtNamaProdukBaru"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="4dp"
+                    android:paddingHorizontal="10dp"
+                    android:background="@drawable/bg_input_produk"
+                    android:hint="Contoh: Ikan Kakap Merah Segar"
+                    android:textSize="12sp"
+                    android:singleLine="true"
+                    android:inputType="textCapSentences"/>
+
+                <!-- Kategori -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Kategori"
+                    android:textColor="#172B4D"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_input_produk">
+
+                    <Spinner
+                        android:id="@+id/spinnerKategoriProdukBaru"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="36dp"
+                        android:background="@android:color/transparent"
+                        android:spinnerMode="dropdown"/>
+
+                    <TextView
+                        android:layout_width="36dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="end"
+                        android:gravity="center"
+                        android:text="▾"
+                        android:textColor="#64748B"
+                        android:textSize="20sp"/>
+                </FrameLayout>
+
+                <!-- Harga -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Harga (Rp)"
+                    android:textColor="#172B4D"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
+
+                <EditText
+                    android:id="@+id/edtHargaProdukBaru"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="4dp"
+                    android:paddingHorizontal="10dp"
+                    android:background="@drawable/bg_input_produk"
+                    android:hint="Contoh: 55000"
+                    android:textSize="12sp"
+                    android:singleLine="true"
+                    android:inputType="numberDecimal"/>
+
+                <!-- Deskripsi -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Deskripsi Produk"
+                    android:textColor="#172B4D"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
+
+                <EditText
+                    android:id="@+id/edtDeskripsiProdukBaru"
+                    android:layout_width="match_parent"
+                    android:layout_height="76dp"
+                    android:layout_marginTop="4dp"
+                    android:padding="10dp"
+                    android:gravity="top|start"
+                    android:background="@drawable/bg_input_produk"
+                    android:hint="Jelaskan kesegaran, ukuran, dan kemasan produk..."
+                    android:textSize="12sp"
+                    android:inputType="textCapSentences|textMultiLine"/>
+
+                <!-- Tombol Hapus dan Simpan -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:weightSum="2">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnHapusProduk"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="Hapus Produk"
+                        android:textAllCaps="false"
+                        android:textColor="#D50000"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#FFFFFF"
+                        app:cornerRadius="14dp"
+                        app:strokeColor="#D50000"
+                        app:strokeWidth="1dp"
+                        app:rippleColor="#22D50000"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSimpanProdukBaru"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:text="Simpan Perubahan"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#0D2748"
+                        app:cornerRadius="14dp"
+                        app:strokeWidth="0dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

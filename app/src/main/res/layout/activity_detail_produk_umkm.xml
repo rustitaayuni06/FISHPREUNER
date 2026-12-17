@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F7FB"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:background="#123B63"
+            android:paddingHorizontal="16dp">
+
+            <ImageView
+                android:id="@+id/btnKembaliDetail"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="8dp"
+                android:padding="10dp"
+                android:src="@drawable/ic_arrow_back_24"
+                android:background="@drawable/bg_logo_circle"
+                android:scaleType="fitCenter"
+                android:contentDescription="Kembali"
+                android:clickable="true"
+                android:focusable="true" />
+
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Detail Produk UMKM"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnEditDetail"
+                android:layout_width="60dp"
+                android:layout_height="36dp"
+                android:gravity="center"
+                android:text="Edit"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_btn_edit_detail" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Foto Produk -->
+            <ImageView
+                android:id="@+id/imgDetailProduk"
+                android:layout_width="match_parent"
+                android:layout_height="210dp"
+                android:background="#E2E8F0"
+                android:scaleType="centerCrop"
+                android:contentDescription="Foto produk" />
+
+            <!-- Kategori dan Status -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:id="@+id/txtDetailKategori"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Kategori Produk"
+                    android:textColor="#123B63"
+                    android:textSize="12sp"
+                    android:background="#DCE8FF"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp" />
+
+                <TextView
+                    android:id="@+id/txtDetailStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Tersedia"
+                    android:textColor="#087443"
+                    android:textSize="12sp"
+                    android:background="#DDF7E8"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp" />
+
+            </LinearLayout>
+
+            <!-- Nama Produk -->
+            <TextView
+                android:id="@+id/txtDetailNama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Nama Produk"
+                android:textColor="#172B4D"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- Harga -->
+            <TextView
+                android:id="@+id/txtDetailHarga"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Rp0"
+                android:textColor="#00866A"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <!-- Deskripsi -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="20dp"
+                android:padding="14dp"
+                android:background="@drawable/bg_btn_qr_batch">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Deskripsi Produk"
+                    android:textColor="#172B4D"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtDetailDeskripsi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Deskripsi produk"
+                    android:textColor="#64748B"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+            <!-- Ringkasan Stok -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp"
+                android:padding="12dp"
+                android:background="@drawable/bg_btn_qr_batch">
+
+                <TextView
+                    android:id="@+id/txtDetailStokFisik"
+                    android:layout_width="0dp"
+                    android:layout_height="65dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Stok Fisik\n0 unit"
+                    android:textColor="#172B4D"
+                    android:textSize="13sp"
+                    android:background="#F1F0F3"
+                    android:padding="5dp" />
+
+                <TextView
+                    android:id="@+id/txtDetailStokTersedia"
+                    android:layout_width="0dp"
+                    android:layout_height="65dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:gravity="center"
+                    android:text="Tersedia\n0 unit"
+                    android:textColor="#087443"
+                    android:textSize="13sp"
+                    android:background="#E4F9EC"
+                    android:padding="5dp" />
+
+                <TextView
+                    android:id="@+id/txtDetailStokKedaluwarsa"
+                    android:layout_width="0dp"
+                    android:layout_height="65dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:gravity="center"
+                    android:text="Kedaluwarsa\n0 unit"
+                    android:textColor="#B91C1C"
+                    android:textSize="13sp"
+                    android:background="#FDE8E7"
+                    android:padding="5dp" />
+
+            </LinearLayout>
+
+            <!-- Tombol Lihat QR Batch -->
+            <Button
+                android:id="@+id/btnLihatQrBatch"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:text="Lihat QR Batch"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:textColor="#123B63"
+                android:background="@drawable/bg_btn_qr_batch"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:stateListAnimator="@null" />
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:cardUseCompatPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF">
+
+        <!-- FOTO PRODUK -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="125dp">
+
+            <ImageView
+                android:id="@+id/imgFotoProdukKonsumen"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_launcher_background"
+                android:contentDescription="Foto produk" />
+
+            <!-- STATUS PRODUK -->
+            <TextView
+                android:id="@+id/tvStokProdukKonsumen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="7dp"
+                android:background="#DDF7E8"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:text="Tersedia"
+                android:textColor="#087443"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+        </FrameLayout>
+
+        <!-- INFORMASI PRODUK -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="9dp">
+
+            <!-- NAMA PRODUK -->
+            <TextView
+                android:id="@+id/tvNamaProdukKonsumen"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="Nama Produk"
+                android:textColor="#263238"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <!-- NAMA UMKM DAN JARAK -->
+            <TextView
+                android:id="@+id/tvKategoriProdukKonsumen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="Nama UMKM • 0,8 km"
+                android:textColor="#7B8794"
+                android:textSize="9sp" />
+
+            <!-- HARGA PRODUK -->
+            <TextView
+                android:id="@+id/tvHargaProdukKonsumen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="Rp 35.000"
+                android:textColor="#172B35"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <!-- JUMLAH STOK -->
+            <TextView
+                android:id="@+id/tvJumlahStokKonsumen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="24 stok"
+                android:textColor="#087E75"
+                android:textSize="9sp" />
+
+            <!-- TOMBOL DETAIL -->
+            <TextView
+                android:id="@+id/btnDetailProdukKonsumen"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:layout_marginTop="8dp"
+                android:background="#087E75"
+                android:gravity="center"
+                android:text="Lihat Detail"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

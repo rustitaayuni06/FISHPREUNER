@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7FAFC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/btnKembaliTentang"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="‹ Kembali"
+            android:textColor="#0D2748"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:padding="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tentang FISHPREUNER"
+            android:textColor="#0D2748"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sistem Pemasaran dan Penjualan Produk Olahan Perikanan"
+            android:textColor="#1683C5"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="FISHPREUNER merupakan aplikasi pemasaran dan penjualan produk olahan perikanan yang memanfaatkan Location-Based Service dan Digital Traceability."
+            android:textColor="#475569"
+            android:textSize="14sp"
+            android:lineSpacingExtra="5dp"
+            android:layout_marginTop="18dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tujuan Aplikasi"
+            android:textColor="#0D2748"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginTop="26dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="• Mempermudah pemasaran produk olahan perikanan.&#10;&#10;• Membantu konsumen menemukan UMKM berdasarkan lokasi.&#10;&#10;• Menyediakan informasi produk dan ketertelusuran batch.&#10;&#10;• Mendukung pengelolaan produk dan stok UMKM."
+            android:textColor="#475569"
+            android:textSize="14sp"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fitur Utama"
+            android:textColor="#0D2748"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginTop="26dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="• Pemasaran produk perikanan&#10;• Pencarian UMKM berbasis lokasi&#10;• Digital Traceability produk&#10;• Pengelolaan batch dan stok&#10;• Informasi QR Code produk"
+            android:textColor="#475569"
+            android:textSize="14sp"
+            android:lineSpacingExtra="5dp"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="FISHPREUNER"
+            android:textColor="#1683C5"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="40dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Aplikasi pemasaran dan penjualan produk olahan perikanan."
+            android:textColor="#8495A8"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="24dp" />
+
+    </LinearLayout>
+
+</ScrollView>

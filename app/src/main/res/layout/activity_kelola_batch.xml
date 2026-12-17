@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F3F6FA">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            android:id="@+id/btnKembaliBatch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="‹"
+            android:textSize="30sp"
+            android:textColor="#17465C"
+            android:paddingEnd="10dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kelola Usaha"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#17465C" />
+
+    </LinearLayout>
+
+    <!-- Konten Utama -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Batch &amp; Stok (FEFO)"
+                android:textColor="#17465C"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Kelola stok berdasarkan tanggal kedaluwarsa terdekat."
+                android:textColor="#8495A8"
+                android:textSize="12sp"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:id="@+id/txtNamaProdukBatch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nama Produk"
+                android:textColor="#17465C"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginTop="18dp" />
+
+            <Button
+                android:id="@+id/btnTambahBatch"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_tambah_batch"
+                android:backgroundTint="@null"
+                android:text="+ Tambah Batch"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:stateListAnimator="@null" />
+
+            <TextView
+                android:id="@+id/txtJumlahBatch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Daftar Batch (0)"
+                android:textColor="#17465C"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="18dp" />
+
+            <TextView
+                android:id="@+id/txtBatchKosong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Belum ada batch produksi."
+                android:textColor="#8495A8"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:paddingTop="4dp"
+                android:paddingBottom="12dp"
+                android:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/layoutDaftarBatch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Navigasi Bawah -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#FFFFFF"
+        android:elevation="6dp">
+
+        <TextView
+            android:id="@+id/navBerandaBatch"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="⌂\nBeranda"
+            android:textColor="#8495A8"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/navProdukBatch"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="▣\nProduk"
+            android:textColor="#8495A8"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/navPesananBatch"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="▤\nPesanan"
+            android:textColor="#8495A8"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/navStokBatch"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="▣\nStok"
+            android:textColor="#00965E"
+            android:textStyle="bold"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/navProfilBatch"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="♙\nProfil"
+            android:textColor="#8495A8"
+            android:textSize="10sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

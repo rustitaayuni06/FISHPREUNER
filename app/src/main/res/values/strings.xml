@@ -1,0 +1,29 @@
+
+<resources>
+    <!-- Nama aplikasi -->
+    <string name="app_name">FISHPREUNER</string>
+
+    <!-- Header dan judul Login -->
+    <string name="login_logo_description">Logo FISHPREUNER</string>
+    <string name="login_header">FISHPREUNER</string>
+    <string name="login_title">Masuk ke FISHPREUNER</string>
+    <string name="login_description">Masuk sebagai Konsumen atau Pelaku UMKM perikanan.</string>
+
+    <!-- Form Login -->
+    <string name="login_email_label">Email</string>
+    <string name="login_email_hint">Masukkan alamat email</string>
+    <string name="login_email_icon">Ikon Email</string>
+    <string name="login_password_label">Kata Sandi</string>
+    <string name="login_password_hint">Masukkan kata sandi</string>
+    <string name="login_password_icon">Ikon Kata Sandi</string>
+    <string name="login_as_label">Masuk sebagai</string>
+
+    <!-- Pilihan jenis akun -->
+    <string name="login_consumer">Konsumen</string>
+    <string name="login_umkm">UMKM</string>
+
+    <!-- Tombol dan tautan -->
+    <string name="login_button">Login</string>
+    <string name="register_prompt">Belum punya akun?</string>
+    <string name="register_now">Daftar Sekarang</string>
+</resources>
