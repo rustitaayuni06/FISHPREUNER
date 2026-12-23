@@ -147,7 +147,7 @@ class DetailProdukUmkmActivity : AppCompatActivity() {
         ) {
             foto
         } else {
-            "http://172.16.63.42:8000/storage/${foto.trimStart('/')}"
+            "http://192.168.100.10:8000/storage/${foto.trimStart('/')}"
         }
 
         Glide.with(this)

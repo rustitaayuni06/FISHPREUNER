@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!-- Layout utama halaman Produk Saya UMKM. -->
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F4F7FA">
+    android:background="#F4F7FA"
+    android:fitsSystemWindows="true">
 
-    <!-- Header utama dengan identitas FISHPREUNER. -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_height="72dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
@@ -20,8 +17,8 @@
         android:background="#0D2748">
 
         <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
             android:src="@drawable/logo_fishpreuner"
             android:background="@drawable/bg_logo_circle"
             android:clipToOutline="true"
@@ -29,7 +26,6 @@
             android:padding="2dp"
             android:contentDescription="Logo FISHPREUNER" />
 
-        <!-- Judul dan keterangan halaman. -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -43,38 +39,37 @@
                 android:text="Produk Saya"
                 android:textColor="#FFFFFF"
                 android:textSize="17sp"
+                android:maxLines="1"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="3dp"
                 android:text="Katalog Produk UMKM"
                 android:textColor="#DCEFF7"
                 android:textSize="11sp" />
-
         </LinearLayout>
 
-        <!-- Tombol untuk membuka form tambah produk. -->
         <Button
             android:id="@+id/btnTambahProduk"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
+            android:layout_height="40dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:text="+ Tambah"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:textStyle="bold"
-            android:backgroundTint="#008577"
-            android:minWidth="0dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp" />
-
+            android:backgroundTint="#008577" />
     </LinearLayout>
 
-    <!-- Panel pencarian dan filter dengan latar navy. -->
+    <!-- PENCARIAN DAN FILTER -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -85,11 +80,9 @@
         android:paddingBottom="13dp"
         android:background="#0D2748">
 
-        <!-- Kolom pencarian produk. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="42dp"
-            android:orientation="horizontal"
             android:gravity="center_vertical"
             android:background="@drawable/bg_produk_search"
             android:paddingStart="12dp"
@@ -116,10 +109,8 @@
                 android:singleLine="true"
                 android:inputType="text"
                 android:padding="0dp" />
-
         </LinearLayout>
 
-        <!-- Filter kategori, status, dan urutan. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="40dp"
@@ -134,7 +125,7 @@
                 android:gravity="center"
                 android:background="@drawable/bg_produk_filter"
                 android:text="Kategori ▾"
-                android:textColor="#ffff"
+                android:textColor="#FFFFFF"
                 android:textSize="11sp" />
 
             <TextView
@@ -146,7 +137,7 @@
                 android:gravity="center"
                 android:background="@drawable/bg_produk_filter"
                 android:text="Status ▾"
-                android:textColor="#ffff"
+                android:textColor="#FFFFFF"
                 android:textSize="11sp" />
 
             <TextView
@@ -158,14 +149,12 @@
                 android:gravity="center"
                 android:background="@drawable/bg_produk_filter"
                 android:text="Urutan ▾"
-                android:textColor="#ffff"
+                android:textColor="#FFFFFF"
                 android:textSize="11sp" />
-
         </LinearLayout>
-
     </LinearLayout>
 
-    <!-- Informasi jumlah produk dan halaman. -->
+    <!-- JUMLAH PRODUK -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="42dp"
@@ -192,16 +181,13 @@
             android:textColor="#0D2748"
             android:textSize="11sp"
             android:textStyle="bold" />
-
     </LinearLayout>
 
-    <!-- Garis pemisah informasi dan daftar produk. -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="#E2E8F0" />
 
-    <!-- Daftar kartu produk yang dapat digulir. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerProduk"
         android:layout_width="match_parent"
@@ -210,11 +196,11 @@
         android:clipToPadding="false"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
-        android:paddingTop="7dp"
+        android:paddingTop="9dp"
         android:paddingBottom="10dp"
         android:scrollbars="vertical" />
 
-    <!-- Navigasi bawah dengan lima menu utama. -->
+    <!-- NAVIGASI BAWAH -->
     <LinearLayout
         android:id="@+id/bottomNavigationUmkm"
         android:layout_width="match_parent"
@@ -225,7 +211,6 @@
         android:paddingTop="5dp"
         android:paddingBottom="4dp">
 
-        <!-- Menu Beranda. -->
         <LinearLayout
             android:id="@+id/navBeranda"
             android:layout_width="0dp"
@@ -233,25 +218,21 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-
             <ImageView
                 android:layout_width="23dp"
                 android:layout_height="23dp"
                 android:src="@drawable/ic_beranda_24"
                 app:tint="#64748B"
-                android:contentDescription="Beranda" />
-
+                android:contentDescription="Beranda"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="Beranda"
                 android:textColor="#64748B"
-                android:textSize="10sp" />
-
+                android:textSize="10sp"/>
         </LinearLayout>
 
-        <!-- Menu Produk aktif. -->
         <LinearLayout
             android:id="@+id/navProduk"
             android:layout_width="0dp"
@@ -259,14 +240,12 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-
             <ImageView
                 android:layout_width="23dp"
                 android:layout_height="23dp"
                 android:src="@drawable/ic_produk_24"
                 app:tint="#0D2748"
-                android:contentDescription="Produk" />
-
+                android:contentDescription="Produk"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -274,11 +253,9 @@
                 android:text="Produk"
                 android:textColor="#0D2748"
                 android:textSize="10sp"
-                android:textStyle="bold" />
-
+                android:textStyle="bold"/>
         </LinearLayout>
 
-        <!-- Menu Pesanan. -->
         <LinearLayout
             android:id="@+id/navPesanan"
             android:layout_width="0dp"
@@ -286,25 +263,21 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-
             <ImageView
                 android:layout_width="23dp"
                 android:layout_height="23dp"
                 android:src="@drawable/ic_pesanan_24"
                 app:tint="#64748B"
-                android:contentDescription="Pesanan" />
-
+                android:contentDescription="Pesanan"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="Pesanan"
                 android:textColor="#64748B"
-                android:textSize="10sp" />
-
+                android:textSize="10sp"/>
         </LinearLayout>
 
-        <!-- Menu Stok. -->
         <LinearLayout
             android:id="@+id/navStok"
             android:layout_width="0dp"
@@ -312,25 +285,21 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-
             <ImageView
                 android:layout_width="23dp"
                 android:layout_height="23dp"
                 android:src="@drawable/ic_stok_24"
                 app:tint="#64748B"
-                android:contentDescription="Stok" />
-
+                android:contentDescription="Stok"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="Stok"
                 android:textColor="#64748B"
-                android:textSize="10sp" />
-
+                android:textSize="10sp"/>
         </LinearLayout>
 
-        <!-- Menu Profil. -->
         <LinearLayout
             android:id="@+id/navProfil"
             android:layout_width="0dp"
@@ -338,24 +307,19 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-
             <ImageView
                 android:layout_width="23dp"
                 android:layout_height="23dp"
                 android:src="@drawable/ic_profil"
                 app:tint="#64748B"
-                android:contentDescription="Profil" />
-
+                android:contentDescription="Profil"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="Profil"
                 android:textColor="#64748B"
-                android:textSize="10sp" />
-
+                android:textSize="10sp"/>
         </LinearLayout>
-
     </LinearLayout>
-
 </LinearLayout>

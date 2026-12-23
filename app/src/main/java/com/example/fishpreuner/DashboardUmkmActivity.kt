@@ -100,7 +100,7 @@ class DashboardUmkmActivity : AppCompatActivity() {
         // Menu Profil sementara menampilkan pesan.
         navProfil.setOnClickListener {
             startActivity(
-                Intent(this, ProfilUmkmActivity::class.java)
+                Intent(this,ProfilUmkmActivity::class.java)
             )
         }
 

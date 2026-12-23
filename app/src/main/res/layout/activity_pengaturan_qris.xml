@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F7F5">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#0D2748"
+        android:paddingHorizontal="16dp">
+
+        <TextView
+            android:id="@+id/btnKembaliQris"
+            android:layout_width="42dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="←"
+            android:textSize="30sp"
+            android:textColor="#FFFFFF"
+            android:contentDescription="Kembali" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pengaturan QRIS UMKM"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="QRIS Pembayaran"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#173D2A" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Kelola kode QRIS untuk menerima pembayaran dari konsumen."
+                android:textSize="14sp"
+                android:textColor="#777777"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="20dp" />
+
+            <!-- CARD QRIS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/bg_dashboard_card"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="QRIS UMKM"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="#173D2A"
+                    android:gravity="center"
+                    android:layout_marginBottom="16dp" />
+
+                <FrameLayout
+                    android:layout_width="240dp"
+                    android:layout_height="240dp"
+                    android:background="#FFFFFF"
+                    android:padding="8dp">
+
+                    <ImageView
+                        android:id="@+id/imgQrisUmkm"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="QRIS UMKM" />
+
+                    <ProgressBar
+                        android:id="@+id/progressQris"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:visibility="gone" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/txtStatusQris"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Memuat QRIS..."
+                    android:textSize="13sp"
+                    android:textColor="#777777"
+                    android:gravity="center"
+                    android:layout_marginTop="14dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Pastikan gambar QRIS yang diunggah jelas dan dapat dipindai oleh konsumen."
+                    android:textSize="13sp"
+                    android:textColor="#777777"
+                    android:gravity="center"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="20dp" />
+
+                <Button
+                    android:id="@+id/btnUnggahQris"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="Unggah QRIS"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#25834A" />
+
+                <Button
+                    android:id="@+id/btnGantiQris"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="Ganti QRIS"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#0D2748"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

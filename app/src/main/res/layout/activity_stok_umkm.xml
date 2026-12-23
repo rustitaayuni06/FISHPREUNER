@@ -5,35 +5,80 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F7F7F9">
+    android:background="#F7F7F9"
+    android:fitsSystemWindows="true">
 
-    <!-- Header -->
-    <TextView
+    <!-- HEADER -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="#0D2748"
+        android:layout_height="68dp"
+        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:text="Kelola Usaha"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold"/>
+        android:paddingStart="18dp"
+        android:paddingEnd="16dp"
+        android:background="#0D2748">
 
-    <!-- Judul halaman -->
-    <TextView
-        android:id="@+id/txtJumlahProdukStok"
+        <!-- LOGO BULAT -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:src="@drawable/logo_fishpreuner"
+            android:scaleType="centerCrop"
+            android:contentDescription="Logo FISHPREUNER"
+            app:shapeAppearanceOverlay="@style/CircleImage"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kelola Usaha"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Manajemen Stok Produk UMKM"
+                android:textColor="#DCEFF7"
+                android:textSize="11sp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- JUDUL DAFTAR PRODUK -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="36dp"
+        android:layout_height="52dp"
         android:gravity="center_vertical"
-        android:layout_marginTop="10dp"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:text="Daftar Produk"
-        android:textColor="#0D2748"
-        android:textSize="14sp"
-        android:textStyle="bold"/>
+        android:orientation="horizontal">
 
-    <!-- Daftar produk -->
+        <TextView
+            android:id="@+id/txtJumlahProdukStok"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Daftar Produk"
+            android:textColor="#0D2748"
+            android:textSize="15sp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E2E8F0"/>
+
+    <!-- DAFTAR PRODUK -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerStok"
         android:layout_width="match_parent"
@@ -41,11 +86,12 @@
         android:layout_weight="1"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
+        android:paddingTop="8dp"
         android:paddingBottom="8dp"
         android:clipToPadding="false"
         android:scrollbars="vertical"/>
 
-    <!-- Tampilan jika belum ada produk -->
+    <!-- PRODUK KOSONG -->
     <TextView
         android:id="@+id/txtStokKosong"
         android:layout_width="match_parent"
@@ -57,7 +103,7 @@
         android:textSize="14sp"
         android:visibility="gone"/>
 
-    <!-- Navigasi bawah -->
+    <!-- NAVIGASI BAWAH -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="62dp"
@@ -67,7 +113,7 @@
         android:paddingTop="5dp"
         android:paddingBottom="4dp">
 
-        <!-- Beranda -->
+        <!-- BERANDA -->
         <LinearLayout
             android:id="@+id/navBeranda"
             android:layout_width="0dp"
@@ -90,7 +136,7 @@
                 android:textSize="10sp"/>
         </LinearLayout>
 
-        <!-- Produk -->
+        <!-- PRODUK -->
         <LinearLayout
             android:id="@+id/navProduk"
             android:layout_width="0dp"
@@ -113,7 +159,7 @@
                 android:textSize="10sp"/>
         </LinearLayout>
 
-        <!-- Pesanan -->
+        <!-- PESANAN -->
         <LinearLayout
             android:id="@+id/navPesanan"
             android:layout_width="0dp"
@@ -136,7 +182,7 @@
                 android:textSize="10sp"/>
         </LinearLayout>
 
-        <!-- Stok aktif -->
+        <!-- STOK AKTIF -->
         <LinearLayout
             android:id="@+id/navStok"
             android:layout_width="0dp"
@@ -160,7 +206,7 @@
                 android:textStyle="bold"/>
         </LinearLayout>
 
-        <!-- Profil -->
+        <!-- PROFIL -->
         <LinearLayout
             android:id="@+id/navProfil"
             android:layout_width="0dp"

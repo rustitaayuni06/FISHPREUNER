@@ -6,9 +6,12 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -21,7 +24,10 @@ import com.example.fishpreuner.data.adapter.ProdukKonsumenAdapter
 import com.example.fishpreuner.data.remote.dto.KategoriDto
 import com.example.fishpreuner.data.remote.dto.ProdukDto
 import com.example.fishpreuner.data.remote.dto.UmkmTerdekatDto
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class DashboardKonsumenActivity : AppCompatActivity() {
 
@@ -29,6 +35,8 @@ class DashboardKonsumenActivity : AppCompatActivity() {
     private lateinit var rvProduk: RecyclerView
     private lateinit var rvUmkm: RecyclerView
     private lateinit var rvRekomendasi: RecyclerView
+    private lateinit var etCariProduk: EditText
+    private lateinit var btnSemuaProduk: TextView
 
     private var accessToken: String = ""
 
@@ -36,6 +44,13 @@ class DashboardKonsumenActivity : AppCompatActivity() {
 
     private var daftarProdukDashboard: List<ProdukDto> = emptyList()
     private var daftarUmkmDashboard: List<UmkmTerdekatDto> = emptyList()
+    private var daftarKategori: List<KategoriDto> = emptyList()
+
+    private var pencarianJob: Job? = null
+    private var permintaanProdukJob: Job? = null
+
+    private var kategoriTerpilih: Long? = null
+    private var pengurutanTerpilih: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,30 +63,28 @@ class DashboardKonsumenActivity : AppCompatActivity() {
 
         accessToken = prefs.getString("access_token", "") ?: ""
 
-        // Menghubungkan RecyclerView.
         rvKategori = findViewById(R.id.rvKategoriKonsumen)
         rvProduk = findViewById(R.id.rvProdukKonsumen)
         rvUmkm = findViewById(R.id.rvUmkmTerdekat)
         rvRekomendasi = findViewById(R.id.rvRekomendasiKonsumen)
 
-        // Kategori horizontal.
+        etCariProduk = findViewById(R.id.etCariProduk)
+        btnSemuaProduk = findViewById(R.id.btnSemuaProduk)
+
         rvKategori.layoutManager = LinearLayoutManager(
             this,
             LinearLayoutManager.HORIZONTAL,
             false
         )
 
-        // Produk dua kolom.
         rvProduk.layoutManager = GridLayoutManager(this, 2)
 
-        // UMKM vertikal.
         rvUmkm.layoutManager = LinearLayoutManager(
             this,
             LinearLayoutManager.VERTICAL,
             false
         )
 
-        // Rekomendasi vertikal.
         rvRekomendasi.layoutManager = LinearLayoutManager(
             this,
             LinearLayoutManager.VERTICAL,
@@ -83,16 +96,84 @@ class DashboardKonsumenActivity : AppCompatActivity() {
         rvUmkm.isNestedScrollingEnabled = false
         rvRekomendasi.isNestedScrollingEnabled = false
 
-        // Navigasi ke halaman profil konsumen.
+        // =====================================
+        // NAVIGASI BAWAH KONSUMEN
+        // =====================================
+
+        // NAVIGASI BERANDA
+        findViewById<TextView>(R.id.navBerandaKonsumen)
+            .setOnClickListener {
+                // Sudah berada di halaman Dashboard
+            }
+
+        // NAVIGASI JELAJAHI
+        findViewById<TextView>(R.id.navJelajahiKonsumen)
+            .setOnClickListener {
+                bukaHalaman(JelajahiKonsumenActivity::class.java)
+            }
+
+        // NAVIGASI KERANJANG
+        findViewById<TextView>(R.id.navKeranjangKonsumen)
+            .setOnClickListener {
+                bukaHalaman(KeranjangKonsumenActivity::class.java)
+            }
+
+        // NAVIGASI PESANAN
+        findViewById<TextView>(R.id.navPesananKonsumen)
+            .setOnClickListener {
+                bukaHalaman(PesananKonsumenActivity::class.java)
+            }
+
+        // NAVIGASI PROFIL
         findViewById<TextView>(R.id.navProfilKonsumen)
             .setOnClickListener {
-                startActivity(
-                    Intent(
-                        this,
-                        ProfilKonsumenActivity::class.java
-                    )
-                )
+                bukaHalaman(ProfilKonsumenActivity::class.java)
             }
+
+        // TOMBOL PENGURUTAN PRODUK
+        btnSemuaProduk.setOnClickListener {
+            tampilkanMenuPengurutan(it)
+        }
+
+        // PENCARIAN PRODUK
+        etCariProduk.addTextChangedListener(
+            object : android.text.TextWatcher {
+
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {}
+
+                override fun onTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int
+                ) {
+                    pencarianJob?.cancel()
+
+                    val keyword = s.toString().trim()
+
+                    pencarianJob = lifecycleScope.launch {
+                        delay(500)
+
+                        if (keyword.length >= 2) {
+                            cariProduk(keyword)
+                        } else if (keyword.isEmpty()) {
+                            kategoriTerpilih = null
+                            pengurutanTerpilih = null
+                            ambilProduk()
+                        }
+                    }
+                }
+
+                override fun afterTextChanged(
+                    s: android.text.Editable?
+                ) {}
+            }
+        )
 
         if (accessToken.isEmpty()) {
             Toast.makeText(
@@ -105,10 +186,25 @@ class DashboardKonsumenActivity : AppCompatActivity() {
             return
         }
 
-        // Mengambil data dari API.
         ambilKategori()
         ambilProduk()
         ambilUmkmTerdekat()
+    }
+
+    // =====================================
+    // FUNGSI NAVIGASI HALAMAN
+    // =====================================
+
+    private fun bukaHalaman(halaman: Class<*>) {
+        if (this::class.java == halaman) {
+            return
+        }
+
+        val intent = Intent(this, halaman).apply {
+            addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        }
+
+        startActivity(intent)
     }
 
     // =====================================
@@ -125,16 +221,17 @@ class DashboardKonsumenActivity : AppCompatActivity() {
                 if (response.isSuccessful) {
 
                     val kategori = response.body()?.data.orEmpty()
-                    val daftarKategori = kategori.toMutableList()
+                    val daftar = kategori.toMutableList()
 
-                    if (daftarKategori.none {
+                    if (daftar.none {
                             it.nama_kategori.equals(
                                 "Semua",
                                 ignoreCase = true
                             )
                         }) {
 
-                        daftarKategori.add(
+                        daftar.add(
+                            0,
                             KategoriDto(
                                 id_kategori = -1L,
                                 nama_kategori = "Semua"
@@ -142,7 +239,8 @@ class DashboardKonsumenActivity : AppCompatActivity() {
                         )
                     }
 
-                    rvKategori.adapter = KategoriAdapter(daftarKategori)
+                    daftarKategori = daftar
+                    rvKategori.adapter = KategoriAdapter(daftar)
 
                 } else {
                     Toast.makeText(
@@ -163,11 +261,13 @@ class DashboardKonsumenActivity : AppCompatActivity() {
     }
 
     // =====================================
-    // MENGAMBIL PRODUK
+    // MENGAMBIL SEMUA PRODUK
     // =====================================
 
     private fun ambilProduk() {
-        lifecycleScope.launch {
+        permintaanProdukJob?.cancel()
+
+        permintaanProdukJob = lifecycleScope.launch {
             try {
                 val response = ApiClient.apiService.getProduk(
                     "Bearer $accessToken"
@@ -178,17 +278,7 @@ class DashboardKonsumenActivity : AppCompatActivity() {
                     daftarProdukDashboard =
                         response.body()?.data.orEmpty()
 
-                    adapterProduk = ProdukKonsumenAdapter(
-                        daftarProdukDashboard
-                    )
-
-                    rvProduk.adapter = adapterProduk
-
-                    // Memperbarui rekomendasi.
-                    tampilkanRekomendasi()
-
-                    // Memasukkan data UMKM jika sudah tersedia.
-                    adapterProduk?.updateUmkm(daftarUmkmDashboard)
+                    tampilkanProduk(daftarProdukDashboard)
 
                 } else {
                     Toast.makeText(
@@ -202,6 +292,201 @@ class DashboardKonsumenActivity : AppCompatActivity() {
                 Toast.makeText(
                     this@DashboardKonsumenActivity,
                     "Koneksi produk gagal: ${e.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
+    // =====================================
+    // MENAMPILKAN PRODUK
+    // =====================================
+
+    private fun tampilkanProduk(daftar: List<ProdukDto>) {
+
+        adapterProduk = ProdukKonsumenAdapter(daftar)
+
+        rvProduk.adapter = adapterProduk
+
+        adapterProduk?.updateUmkm(daftarUmkmDashboard)
+
+        tampilkanRekomendasi(daftar)
+    }
+
+    // =====================================
+    // PENCARIAN PRODUK
+    // =====================================
+
+    private fun cariProduk(keyword: String) {
+        permintaanProdukJob?.cancel()
+
+        permintaanProdukJob = lifecycleScope.launch {
+            try {
+                val response = ApiClient.apiService.cariProduk(
+                    authorization = "Bearer $accessToken",
+                    keyword = keyword
+                )
+
+                if (response.isSuccessful) {
+
+                    val hasil = response.body()?.data?.data.orEmpty()
+
+                    tampilkanProduk(hasil)
+
+                    if (hasil.isEmpty()) {
+                        Toast.makeText(
+                            this@DashboardKonsumenActivity,
+                            "Produk tidak ditemukan",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+
+                } else {
+                    Toast.makeText(
+                        this@DashboardKonsumenActivity,
+                        "Pencarian gagal: ${response.code()}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this@DashboardKonsumenActivity,
+                    "Pencarian gagal: ${e.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
+    // =====================================
+    // FILTER KATEGORI
+    // =====================================
+
+    private fun filterProdukKategori(idKategori: Long?) {
+        permintaanProdukJob?.cancel()
+
+        kategoriTerpilih = idKategori
+        pengurutanTerpilih = null
+
+        permintaanProdukJob = lifecycleScope.launch {
+            try {
+                val response = ApiClient.apiService.filterProduk(
+                    authorization = "Bearer $accessToken",
+                    idKategori = idKategori
+                )
+
+                if (response.isSuccessful) {
+
+                    val hasil = response.body()?.data?.data.orEmpty()
+
+                    tampilkanProduk(hasil)
+
+                    if (hasil.isEmpty()) {
+                        Toast.makeText(
+                            this@DashboardKonsumenActivity,
+                            "Belum ada produk dalam kategori ini",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+
+                } else {
+                    Toast.makeText(
+                        this@DashboardKonsumenActivity,
+                        "Filter gagal: ${response.code()}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this@DashboardKonsumenActivity,
+                    "Filter kategori gagal: ${e.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
+    // =====================================
+    // MENU PENGURUTAN
+    // =====================================
+
+    private fun tampilkanMenuPengurutan(view: View) {
+
+        val popupMenu = PopupMenu(this, view)
+
+        popupMenu.menu.add(0, 1, 0, "Semua Produk")
+        popupMenu.menu.add(0, 2, 1, "Harga Terendah")
+        popupMenu.menu.add(0, 3, 2, "Harga Tertinggi")
+        popupMenu.menu.add(0, 4, 3, "Produk Terbaru")
+        popupMenu.menu.add(0, 5, 4, "Nama A-Z")
+
+        popupMenu.setOnMenuItemClickListener { item ->
+
+            when (item.itemId) {
+
+                1 -> {
+                    kategoriTerpilih = null
+                    pengurutanTerpilih = null
+                    etCariProduk.text.clear()
+                    ambilProduk()
+                }
+
+                2 -> urutkanProduk("harga_terendah")
+                3 -> urutkanProduk("harga_tertinggi")
+                4 -> urutkanProduk("terbaru")
+                5 -> urutkanProduk("nama_az")
+            }
+
+            true
+        }
+
+        popupMenu.show()
+    }
+
+    // =====================================
+    // PENGURUTAN PRODUK
+    // =====================================
+
+    private fun urutkanProduk(sortBy: String) {
+        permintaanProdukJob?.cancel()
+
+        pengurutanTerpilih = sortBy
+
+        permintaanProdukJob = lifecycleScope.launch {
+            try {
+                val response = ApiClient.apiService.urutkanProduk(
+                    authorization = "Bearer $accessToken",
+                    sortBy = sortBy
+                )
+
+                if (response.isSuccessful) {
+
+                    val hasil = response.body()?.data?.data.orEmpty()
+
+                    tampilkanProduk(hasil)
+
+                    if (hasil.isEmpty()) {
+                        Toast.makeText(
+                            this@DashboardKonsumenActivity,
+                            "Tidak ada produk tersedia",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+
+                } else {
+                    Toast.makeText(
+                        this@DashboardKonsumenActivity,
+                        "Pengurutan gagal: ${response.code()}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this@DashboardKonsumenActivity,
+                    "Pengurutan gagal: ${e.message}",
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -226,16 +511,13 @@ class DashboardKonsumenActivity : AppCompatActivity() {
 
                     daftarUmkmDashboard = data?.umkm.orEmpty()
 
-                    // Menampilkan daftar UMKM.
                     rvUmkm.adapter = UmkmTerdekatAdapter(
                         daftarUmkmDashboard
                     )
 
-                    // Memperbarui informasi UMKM pada kartu produk.
                     adapterProduk?.updateUmkm(daftarUmkmDashboard)
 
-                    // Memperbarui rekomendasi setelah data UMKM tersedia.
-                    tampilkanRekomendasi()
+                    tampilkanRekomendasi(daftarProdukDashboard)
 
                     if (daftarUmkmDashboard.isEmpty()) {
                         Toast.makeText(
@@ -275,10 +557,11 @@ class DashboardKonsumenActivity : AppCompatActivity() {
     // MENAMPILKAN REKOMENDASI
     // =====================================
 
-    private fun tampilkanRekomendasi() {
+    private fun tampilkanRekomendasi(
+        sumberProduk: List<ProdukDto> = daftarProdukDashboard
+    ) {
 
-        // Mengambil maksimal lima produk yang memiliki kode QR.
-        val produkRekomendasi = daftarProdukDashboard
+        val produkRekomendasi = sumberProduk
             .filter { !it.kode_qr.isNullOrBlank() }
             .take(5)
 
@@ -383,11 +666,16 @@ class DashboardKonsumenActivity : AppCompatActivity() {
             )
 
             holder.container.setOnClickListener {
-                Toast.makeText(
-                    this@DashboardKonsumenActivity,
-                    "Kategori: ${kategori.nama_kategori}",
-                    Toast.LENGTH_SHORT
-                ).show()
+
+                etCariProduk.text.clear()
+
+                val id = if (kategori.id_kategori == -1L) {
+                    null
+                } else {
+                    kategori.id_kategori
+                }
+
+                filterProdukKategori(id)
             }
         }
 
@@ -404,6 +692,7 @@ class DashboardKonsumenActivity : AppCompatActivity() {
 
         inner class ViewHolder(
             val container: LinearLayout,
+            val tvIkon: TextView,
             val tvNama: TextView,
             val tvAlamat: TextView,
             val tvJarak: TextView
@@ -419,82 +708,83 @@ class DashboardKonsumenActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER_VERTICAL
 
                 setPadding(
+                    dp(11),
+                    dp(10),
                     dp(12),
-                    dp(12),
-                    dp(12),
-                    dp(12)
+                    dp(10)
                 )
 
                 layoutParams = RecyclerView.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
+                    dp(66)
                 ).apply {
-                    bottomMargin = dp(10)
+                    bottomMargin = dp(9)
                 }
 
                 background = GradientDrawable().apply {
                     setColor(Color.WHITE)
-                    cornerRadius = dp(14).toFloat()
+                    cornerRadius = dp(16).toFloat()
                     setStroke(
                         dp(1),
-                        Color.rgb(226, 230, 236)
+                        Color.rgb(225, 228, 234)
                     )
                 }
             }
 
-            val imgIkon = ImageView(parent.context).apply {
+            val tvIkon = TextView(parent.context).apply {
                 layoutParams = LinearLayout.LayoutParams(
-                    dp(48),
-                    dp(48)
+                    dp(42),
+                    dp(42)
                 )
 
-                setImageResource(R.drawable.ic_produk_24)
-                scaleType = ImageView.ScaleType.FIT_CENTER
-                setColorFilter(Color.rgb(23, 43, 69))
+                text = "▤"
+                textSize = 25f
+                gravity = Gravity.CENTER
+                setTextColor(Color.rgb(23, 59, 91))
 
                 background = GradientDrawable().apply {
-                    setColor(Color.rgb(239, 244, 250))
-                    cornerRadius = dp(12).toFloat()
+                    setColor(Color.rgb(220, 232, 251))
+                    cornerRadius = dp(11).toFloat()
                 }
-
-                setPadding(
-                    dp(10),
-                    dp(10),
-                    dp(10),
-                    dp(10)
-                )
             }
 
             val infoLayout = LinearLayout(parent.context).apply {
                 orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_VERTICAL
 
                 layoutParams = LinearLayout.LayoutParams(
                     0,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
                     1f
                 ).apply {
                     marginStart = dp(12)
+                    marginEnd = dp(8)
                 }
             }
 
             val tvNama = TextView(parent.context).apply {
-                textSize = 14f
-                setTextColor(Color.rgb(23, 43, 69))
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+
+                textSize = 13f
+                setTextColor(Color.rgb(35, 42, 52))
                 setTypeface(null, Typeface.BOLD)
                 maxLines = 1
             }
 
             val tvAlamat = TextView(parent.context).apply {
-                textSize = 11f
-                setTextColor(Color.rgb(110, 119, 132))
-                maxLines = 2
-
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply {
-                    topMargin = dp(5)
+                    topMargin = dp(3)
                 }
+
+                textSize = 10f
+                setTextColor(Color.rgb(105, 112, 122))
+                maxLines = 1
             }
 
             infoLayout.addView(tvNama)
@@ -503,28 +793,29 @@ class DashboardKonsumenActivity : AppCompatActivity() {
             val tvJarak = TextView(parent.context).apply {
                 textSize = 10f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.rgb(25, 105, 75))
+                setTextColor(Color.rgb(22, 116, 91))
                 gravity = Gravity.CENTER
 
                 setPadding(
-                    dp(8),
+                    dp(9),
                     dp(6),
-                    dp(8),
+                    dp(9),
                     dp(6)
                 )
 
                 background = GradientDrawable().apply {
-                    setColor(Color.rgb(226, 246, 236))
+                    setColor(Color.rgb(211, 250, 240))
                     cornerRadius = dp(20).toFloat()
                 }
             }
 
-            container.addView(imgIkon)
+            container.addView(tvIkon)
             container.addView(infoLayout)
             container.addView(tvJarak)
 
             return ViewHolder(
                 container,
+                tvIkon,
                 tvNama,
                 tvAlamat,
                 tvJarak
@@ -535,6 +826,7 @@ class DashboardKonsumenActivity : AppCompatActivity() {
             holder: ViewHolder,
             position: Int
         ) {
+
             val umkm = daftar[position]
 
             holder.tvNama.text = umkm.nama_usaha
@@ -542,8 +834,11 @@ class DashboardKonsumenActivity : AppCompatActivity() {
             holder.tvAlamat.text =
                 umkm.alamat ?: "Alamat belum tersedia"
 
-            holder.tvJarak.text =
-                "${umkm.jarak_km} km"
+            holder.tvJarak.text = String.format(
+                Locale("id", "ID"),
+                "%.1f km",
+                umkm.jarak_km
+            )
 
             holder.container.setOnClickListener {
                 Toast.makeText(
@@ -554,7 +849,9 @@ class DashboardKonsumenActivity : AppCompatActivity() {
             }
         }
 
-        override fun getItemCount(): Int = daftar.size
+        override fun getItemCount(): Int {
+            return daftar.size
+        }
     }
 
     // =====================================

@@ -163,7 +163,7 @@ class EditProdukUmkmActivity : AppCompatActivity() {
             if (foto.startsWith("http", ignoreCase = true)) {
                 foto
             } else {
-                "http://192.168.1.10:8000/storage/${foto.trimStart('/')}"
+                "http://192.168.100.10:8000/storage/${foto.trimStart('/')}"
             }
 
         Glide.with(this)

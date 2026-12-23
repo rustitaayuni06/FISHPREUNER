@@ -15,11 +15,11 @@
             android:id="@+id/btnKembaliTambahBatch"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="‹ Kembali"
+            android:text="‹"
             android:textColor="#16865B"
-            android:textSize="16sp"
+            android:textSize="32sp"
             android:textStyle="bold"
-            android:padding="8dp" />
+            android:padding="4dp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -28,7 +28,7 @@
             android:textColor="#183B32"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:layout_marginTop="20dp" />
+            android:layout_marginTop="16dp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -71,7 +71,7 @@
             android:id="@+id/edtTanggalProduksi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Contoh: 2026-12-13"
+            android:hint="dd/MM/yyyy"
             android:inputType="date"
             android:singleLine="true"
             android:padding="14dp"
@@ -91,7 +91,7 @@
             android:id="@+id/edtTanggalKedaluwarsa"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Contoh: 2027-01-13"
+            android:hint="dd/MM/yyyy"
             android:inputType="date"
             android:singleLine="true"
             android:padding="14dp"
@@ -131,5 +131,4 @@
             android:padding="12dp" />
 
     </LinearLayout>
-
 </ScrollView>

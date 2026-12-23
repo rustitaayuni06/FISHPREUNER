@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="22dp"
+    android:background="@drawable/bg_dialog_verifikasi_qris">
+
+    <TextView
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:gravity="center"
+        android:text="QR"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:background="@drawable/bg_icon_verifikasi_qris" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="Verifikasi Pembayaran QRIS"
+        android:textColor="#172033"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Apakah Anda yakin bukti pembayaran QRIS ini valid?"
+        android:textColor="#555B65"
+        android:textSize="12sp"
+        android:lineSpacingExtra="3dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:background="@drawable/bg_info_verifikasi_qris">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nomor Pesanan"
+                android:textColor="#747B85"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/txtDialogNomorPesanan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#202630"
+                android:textSize="11sp"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Konsumen"
+                android:textColor="#747B85"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/txtDialogNamaKonsumen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#202630"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Total QRIS"
+                android:textColor="#747B85"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/txtDialogTotalQris"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#08785F"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnDialogYaVerifikasi"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_button_verifikasi_qris"
+        android:text="Ya, Verifikasi"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnDialogBatalVerifikasi"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_button_batal_verifikasi"
+        android:text="Batal"
+        android:textAllCaps="false"
+        android:textColor="#202630"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

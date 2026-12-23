@@ -22,13 +22,14 @@
             <!-- HEADER NAVY -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="185dp"
+                android:layout_height="wrap_content"
+                android:minHeight="235dp"
                 android:background="#0B2344"
                 android:orientation="vertical"
                 android:paddingStart="20dp"
                 android:paddingTop="18dp"
                 android:paddingEnd="20dp"
-                android:paddingBottom="18dp">
+                android:paddingBottom="16dp">
 
                 <!-- LOGO DAN IDENTITAS -->
                 <LinearLayout
@@ -37,7 +38,6 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <!-- LOGO BULAT -->
                     <ImageView
                         android:layout_width="44dp"
                         android:layout_height="44dp"
@@ -47,7 +47,6 @@
                         android:scaleType="centerInside"
                         android:src="@drawable/logo_fishpreuner" />
 
-                    <!-- NAMA APLIKASI -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -102,7 +101,6 @@
                             android:src="@drawable/ic_notification"
                             app:tint="#FFFFFF" />
 
-                        <!-- BADGE NOTIFIKASI -->
                         <TextView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
@@ -158,43 +156,42 @@
 
                 </LinearLayout>
 
-            </LinearLayout>
+                <!-- SEARCH TEPAT DI BAWAH LOKASI -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_search_konsumen"
+                    android:elevation="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="14dp">
 
-            <!-- SEARCH -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="14dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/bg_search_konsumen"
-                android:elevation="2dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="16dp"
-                android:paddingEnd="14dp">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Cari produk"
+                        android:src="@drawable/ic_search_24"
+                        app:tint="#555555" />
 
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="Cari produk"
-                    android:src="@drawable/ic_search_24"
-                    app:tint="#555555" />
+                    <EditText
+                        android:id="@+id/etCariProduk"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:hint="Cari pempek, bakso ikan, kerupuk, atau UMKM"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:padding="0dp"
+                        android:singleLine="true"
+                        android:textColor="#263746"
+                        android:textColorHint="#777777"
+                        android:textSize="13sp" />
 
-                <EditText
-                    android:id="@+id/etCariProduk"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:background="@null"
-                    android:hint="Cari pempek, bakso ikan, kerupuk, atau UMKM"
-                    android:imeOptions="actionSearch"
-                    android:padding="0dp"
-                    android:singleLine="true"
-                    android:textColor="#263746"
-                    android:textColorHint="#777777"
-                    android:textSize="14sp" />
+                </LinearLayout>
 
             </LinearLayout>
 

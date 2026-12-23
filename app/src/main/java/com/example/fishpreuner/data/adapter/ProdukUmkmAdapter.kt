@@ -1,5 +1,7 @@
 package com.example.fishpreuner.data.adapter
 
+import android.graphics.Color
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -31,7 +33,14 @@ class ProdukUmkmAdapter(
 
     private val daftarProduk = mutableListOf<ProdukUmkm>()
 
-    class ProdukViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    companion object {
+        private const val BASE_IMAGE_URL =
+            "http://192.168.100.10:8000"
+    }
+
+    inner class ProdukViewHolder(itemView: View) :
+        RecyclerView.ViewHolder(itemView) {
+
         val imgFotoProduk: ImageView =
             itemView.findViewById(R.id.imgFotoProduk)
 
@@ -56,13 +65,13 @@ class ProdukUmkmAdapter(
         val txtStokKedaluwarsa: TextView =
             itemView.findViewById(R.id.txtStokKedaluwarsa)
 
-        val btnDetail: TextView =
+        val btnDetailProduk: TextView =
             itemView.findViewById(R.id.btnDetailProduk)
 
-        val btnEdit: TextView =
+        val btnEditProduk: TextView =
             itemView.findViewById(R.id.btnEditProduk)
 
-        val btnHapus: TextView =
+        val btnHapusProduk: TextView =
             itemView.findViewById(R.id.btnHapusProduk)
     }
 
@@ -70,6 +79,7 @@ class ProdukUmkmAdapter(
         parent: ViewGroup,
         viewType: Int
     ): ProdukViewHolder {
+
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_produk_umkm, parent, false)
 
@@ -80,79 +90,164 @@ class ProdukUmkmAdapter(
         holder: ProdukViewHolder,
         position: Int
     ) {
+
         val produk = daftarProduk[position]
 
+        // Informasi produk.
         holder.txtNamaProduk.text = produk.namaProduk
         holder.txtKategoriProduk.text = produk.kategori
+        holder.txtHargaProduk.text = formatRupiah(produk.harga)
 
-        // Format harga Rupiah
-        val rupiah = NumberFormat.getCurrencyInstance(Locale("id", "ID"))
-        rupiah.maximumFractionDigits = 0
-        rupiah.minimumFractionDigits = 0
-        holder.txtHargaProduk.text = rupiah.format(produk.harga)
+        // Informasi stok.
+        holder.txtStokFisik.text = produk.stokFisik.toString()
+        holder.txtStokTersedia.text = produk.stokTersedia.toString()
+        holder.txtStokKedaluwarsa.text =
+            produk.stokKedaluwarsa.toString()
 
-        // Muat foto produk dari Laravel
-        val foto = produk.foto
+        // Status produk.
+        if (produk.stokTersedia > 0) {
 
-        if (foto.isNullOrBlank()) {
-            holder.imgFotoProduk.setImageResource(
-                R.drawable.ic_launcher_background
+            holder.txtStatusProduk.text = "Tersedia"
+
+            holder.txtStatusProduk.setTextColor(
+                Color.parseColor("#15803D")
             )
+
+            holder.txtStatusProduk.setBackgroundResource(
+                R.drawable.bg_status_produk
+            )
+
         } else {
-            val alamatFoto = if (
-                foto.startsWith("http", ignoreCase = true)
-            ) {
-                foto
-            } else {
-                "http://172.16.63.42:8000/storage/${foto.trimStart('/')}"
-            }
+
+            holder.txtStatusProduk.text = "Stok Habis"
+
+            holder.txtStatusProduk.setTextColor(
+                Color.parseColor("#64748B")
+            )
+
+            holder.txtStatusProduk.setBackgroundResource(
+                R.drawable.bg_status_habis
+            )
+        }
+
+        // Menampilkan foto produk.
+        val foto = produk.foto?.trim().orEmpty()
+
+        // Hapus permintaan Glide sebelumnya pada ImageView.
+        Glide.with(holder.itemView.context)
+            .clear(holder.imgFotoProduk)
+
+        if (foto.isNotBlank()) {
+
+            val urlFoto = buatUrlFoto(foto)
+
+            android.util.Log.d(
+                "CEK_FOTO",
+                "Nama produk: ${produk.namaProduk}"
+            )
+
+            android.util.Log.d(
+                "CEK_FOTO",
+                "Path foto dari backend: $foto"
+            )
+
+            android.util.Log.d(
+                "CEK_FOTO",
+                "URL foto Android: $urlFoto"
+            )
 
             Glide.with(holder.itemView.context)
-                .load(alamatFoto)
+                .load(urlFoto)
+                .placeholder(R.drawable.logo_fishpreuner)
+                .error(R.drawable.logo_fishpreuner)
                 .centerCrop()
-                .placeholder(R.drawable.ic_launcher_background)
-                .error(R.drawable.ic_launcher_background)
                 .into(holder.imgFotoProduk)
-        }
 
-        // Status ketersediaan
-        val tersedia = produk.stokTersedia > 0
-
-        holder.txtStatusProduk.text =
-            if (tersedia) "Tersedia" else "Habis"
-
-        if (tersedia) {
-            holder.txtStatusProduk.setTextColor(0xFF087443.toInt())
-            holder.txtStatusProduk.setBackgroundColor(0xFFDDF7E8.toInt())
         } else {
-            holder.txtStatusProduk.setTextColor(0xFF64748B.toInt())
-            holder.txtStatusProduk.setBackgroundColor(0xFFEEEEF0.toInt())
+
+            holder.imgFotoProduk.setImageResource(
+                R.drawable.logo_fishpreuner
+            )
         }
 
-        // Informasi stok
-        holder.txtStokFisik.text = "${produk.stokFisik} unit"
-        holder.txtStokTersedia.text = "${produk.stokTersedia} unit"
-        holder.txtStokKedaluwarsa.text = "${produk.stokKedaluwarsa} unit"
-
-        // Tombol tindakan
-        holder.btnDetail.setOnClickListener {
+        // Tombol Detail.
+        holder.btnDetailProduk.setOnClickListener {
             onDetailClick(produk)
         }
 
-        holder.btnEdit.setOnClickListener {
+        // Tombol Edit.
+        holder.btnEditProduk.setOnClickListener {
             onEditClick(produk)
         }
 
-        holder.btnHapus.setOnClickListener {
+        // Tombol Hapus.
+        holder.btnHapusProduk.setOnClickListener {
             onDeleteClick(produk)
         }
     }
 
-    override fun getItemCount(): Int = daftarProduk.size
+    /**
+     * Menyesuaikan URL foto dari backend Laravel
+     * dengan alamat server yang digunakan Android.
+     */
+    private fun buatUrlFoto(foto: String): String {
+
+        val fotoBersih = foto.trim()
+
+        val pathFoto = if (
+            fotoBersih.startsWith("http://", ignoreCase = true) ||
+            fotoBersih.startsWith("https://", ignoreCase = true)
+        ) {
+
+            val uri = Uri.parse(fotoBersih)
+
+            uri.encodedPath.orEmpty()
+
+        } else {
+
+            fotoBersih
+        }
+
+        val pathAkhir = when {
+
+            pathFoto.startsWith("/storage/") ->
+                pathFoto
+
+            pathFoto.startsWith("storage/") ->
+                "/$pathFoto"
+
+            pathFoto.startsWith("/produk/") ->
+                "/storage$pathFoto"
+
+            pathFoto.startsWith("produk/") ->
+                "/storage/$pathFoto"
+
+            else ->
+                "/storage/${pathFoto.trimStart('/')}"
+        }
+
+        return BASE_IMAGE_URL + pathAkhir
+    }
+
+    override fun getItemCount(): Int {
+        return daftarProduk.size
+    }
 
     fun updateData(dataBaru: List<ProdukUmkm>) {
         daftarProduk.clear()
         daftarProduk.addAll(dataBaru)
         notifyDataSetChanged()
+    }
+
+    private fun formatRupiah(nilai: Double): String {
+
+        val format = NumberFormat.getCurrencyInstance(
+            Locale("id", "ID")
+        )
+
+        format.maximumFractionDigits = 0
+        format.minimumFractionDigits = 0
+
+        return format.format(nilai)
     }
 }

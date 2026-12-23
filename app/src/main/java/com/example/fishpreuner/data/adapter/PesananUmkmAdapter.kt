@@ -1,5 +1,7 @@
 package com.example.fishpreuner.adapter
 
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -65,19 +67,27 @@ class PesananUmkmAdapter(
 
         val pesanan = daftarPesanan[position]
 
+        val pembayaran = pesanan.pembayaran
+
+        val metodePembayaran =
+            pembayaran?.metode_pembayaran ?: "-"
+
+        val statusPembayaran =
+            pembayaran?.status_pembayaran ?: "belum_bayar"
+
+        // NOMOR PESANAN
         holder.txtNomorPesanan.text =
             pesanan.nomor_pesanan
 
-        holder.txtTanggalPesanan.text =
-            pesanan.tanggal_pesanan ?: "-"
-
+        // NAMA KONSUMEN
         holder.txtNamaKonsumen.text =
-            pesanan.pengguna?.nama ?: "Konsumen"
+            "Konsumen: ${pesanan.pengguna?.nama ?: "Konsumen"}"
 
-        // Menampilkan ringkasan produk.
+        // RINGKASAN PRODUK
         val ringkasanProduk = pesanan.detail_pesanan
             .orEmpty()
             .joinToString(", ") { detail ->
+
                 val namaProduk =
                     detail.produk?.nama_produk ?: "Produk"
 
@@ -91,33 +101,93 @@ class PesananUmkmAdapter(
                 ringkasanProduk
             }
 
-        // Metode penyerahan.
+        // METODE PENYERAHAN
         holder.txtMetodePenyerahan.text =
-            "Metode: ${pesanan.metode_penyerahan ?: "-"}"
+            when (pesanan.metode_penyerahan) {
+                "pengiriman" -> "Pengiriman"
+                "pengambilan" -> "Ambil Sendiri"
+                else -> pesanan.metode_penyerahan ?: "-"
+            }
 
-        // Format total harga.
-        val total = pesanan.total_harga.toDoubleOrNull() ?: 0.0
+        // FORMAT TOTAL HARGA
+        val total =
+            pesanan.total_harga.toDoubleOrNull() ?: 0.0
 
         val formatRupiah = NumberFormat.getCurrencyInstance(
             Locale("id", "ID")
         ).format(total)
 
+        val namaMetodePembayaran =
+            when (metodePembayaran.lowercase()) {
+                "qris" -> "QRIS"
+                "tunai" -> "Tunai"
+                else -> metodePembayaran
+            }
+
         holder.txtTotalPesanan.text =
-            "Total: $formatRupiah"
+            "$formatRupiah · $namaMetodePembayaran"
 
-        // Status pesanan.
-        holder.txtStatusPesanan.text =
-            formatStatus(pesanan.status_pesanan)
+        // BADGE STATUS
+        val status = pesanan.status_pesanan.lowercase()
 
-        // Status pembayaran.
-        holder.txtStatusPembayaran.text =
-            formatStatus(
-                pesanan.pembayaran?.status_pembayaran
-                    ?: "belum_dibayar"
-            )
+        val teksBadge = when {
+            status == "menunggu_konfirmasi" &&
+                    metodePembayaran == "qris" &&
+                    statusPembayaran != "dibayar" ->
+                "Perlu Verifikasi QRIS"
 
-        // Tombol detail.
-        holder.btnAksiPesanan.text = "Lihat Detail"
+            status == "menunggu_konfirmasi" &&
+                    metodePembayaran == "tunai" ->
+                "Pesanan Baru · Tunai"
+
+            status == "menunggu_konfirmasi" ->
+                "Pesanan Baru"
+
+            status == "diproses" ->
+                "Diproses"
+
+            status == "siap_diterima" ->
+                "Siap Diserahkan"
+
+            status == "selesai" ->
+                "Selesai"
+
+            status == "dibatalkan" ->
+                "Dibatalkan"
+
+            else -> formatStatus(status)
+        }
+
+        holder.txtStatusPesanan.text = teksBadge
+
+        aturWarnaBadge(
+            holder.txtStatusPesanan,
+            status,
+            metodePembayaran,
+            statusPembayaran
+        )
+
+        // STATUS PEMBAYARAN TIDAK DITAMPILKAN TERPISAH
+        holder.txtStatusPembayaran.visibility = View.GONE
+
+        // TOMBOL TINDAKAN
+        holder.btnAksiPesanan.text = when {
+            status == "menunggu_konfirmasi" &&
+                    metodePembayaran == "qris" &&
+                    statusPembayaran != "dibayar" ->
+                "Periksa & Verifikasi"
+
+            status == "menunggu_konfirmasi" ->
+                "Periksa & Konfirmasi"
+
+            status == "diproses" ->
+                "Periksa Pesanan"
+
+            status == "siap_diterima" ->
+                "Periksa Pesanan"
+
+            else -> "Lihat Detail"
+        }
 
         holder.btnAksiPesanan.setOnClickListener {
             onDetailClick(pesanan)
@@ -135,6 +205,46 @@ class PesananUmkmAdapter(
         daftarPesanan.clear()
         daftarPesanan.addAll(dataBaru)
         notifyDataSetChanged()
+    }
+
+    private fun aturWarnaBadge(
+        view: TextView,
+        status: String,
+        metodePembayaran: String,
+        statusPembayaran: String
+    ) {
+
+        val warna = when {
+            status == "menunggu_konfirmasi" &&
+                    metodePembayaran == "qris" &&
+                    statusPembayaran != "dibayar" ->
+                Pair("#FFF3CD", "#805600")
+
+            status == "menunggu_konfirmasi" ->
+                Pair("#E2ECFA", "#174A7C")
+
+            status == "diproses" ->
+                Pair("#E3F2FD", "#1565C0")
+
+            status == "siap_diterima" ->
+                Pair("#E0F2F1", "#00796B")
+
+            status == "selesai" ->
+                Pair("#E8F5E9", "#2E7D32")
+
+            status == "dibatalkan" ->
+                Pair("#FCE4EC", "#C62828")
+
+            else ->
+                Pair("#EEEEEE", "#555555")
+        }
+
+        view.setTextColor(Color.parseColor(warna.second))
+
+        view.background = GradientDrawable().apply {
+            setColor(Color.parseColor(warna.first))
+            cornerRadius = 30f
+        }
     }
 
     private fun formatStatus(status: String): String {

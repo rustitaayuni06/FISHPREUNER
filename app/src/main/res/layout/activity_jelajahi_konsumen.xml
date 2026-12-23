@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F7F8FA"
+    android:fitsSystemWindows="true">
+
+    <!-- HEADER KATALOG -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#0B2344"
+        android:paddingTop="12dp"
+        android:paddingBottom="10dp">
+
+        <!-- LOGO, JUDUL DAN TERDEKAT -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <!-- LOGO SAMA DENGAN DASHBOARD -->
+            <ImageView
+                android:id="@+id/imgLogoKatalog"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_header_circle_konsumen"
+                android:padding="5dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/logo_fishpreuner"
+                android:contentDescription="Logo FISHPREUNER" />
+
+            <!-- JUDUL -->
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="Katalog Olahan Ikan"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:maxLines="1" />
+
+            <!-- TOMBOL TERDEKAT -->
+            <LinearLayout
+                android:id="@+id/btnTerdekatJelajahi"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="11dp"
+                android:paddingEnd="11dp"
+                android:background="@drawable/bg_tombol_terdekat"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_lokasi"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Lokasi" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Terdekat"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="normal" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- KATEGORI PRODUK -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginTop="6dp"
+            android:scrollbars="none"
+            android:fillViewport="false">
+
+            <LinearLayout
+                android:id="@+id/containerKategoriJelajahi"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+    <!-- JUMLAH PRODUK DAN PENGURUTAN -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvJumlahProdukJelajahi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Produk tersedia"
+            android:textColor="#667085"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvUrutkanJelajahi"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="Urutkan ▼"
+            android:textColor="#174A7C"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_search_konsumen"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </LinearLayout>
+
+    <!-- DAFTAR PRODUK -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvProdukJelajahi"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="8dp"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="true" />
+
+        <!-- PRODUK KOSONG -->
+        <TextView
+            android:id="@+id/tvProdukKosong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="Produk belum tersedia"
+            android:textColor="#7B8794"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- NAVIGASI BAWAH -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="5dp"
+        android:paddingBottom="4dp">
+
+        <!-- BERANDA -->
+        <TextView
+            android:id="@+id/navBerandaJelajahi"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_beranda_24"
+            android:drawablePadding="3dp"
+            android:drawableTint="#7B8794"
+            android:text="Beranda"
+            android:textColor="#7B8794"
+            android:textSize="10sp" />
+
+        <!-- JELAJAHI AKTIF -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_jelajahi_24"
+            android:drawablePadding="3dp"
+            android:drawableTint="#174A7C"
+            android:text="Jelajahi"
+            android:textColor="#174A7C"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <!-- KERANJANG -->
+        <TextView
+            android:id="@+id/navKeranjangJelajahi"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_keranjang_24"
+            android:drawablePadding="3dp"
+            android:drawableTint="#7B8794"
+            android:text="Keranjang"
+            android:textColor="#7B8794"
+            android:textSize="10sp" />
+
+        <!-- PESANAN -->
+        <TextView
+            android:id="@+id/navPesananJelajahi"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_pesanan_24"
+            android:drawablePadding="3dp"
+            android:drawableTint="#7B8794"
+            android:text="Pesanan"
+            android:textColor="#7B8794"
+            android:textSize="10sp" />
+
+        <!-- PROFIL -->
+        <TextView
+            android:id="@+id/navProfilJelajahi"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:drawableTop="@drawable/ic_profil"
+            android:drawablePadding="3dp"
+            android:drawableTint="#7B8794"
+            android:text="Profil"
+            android:textColor="#7B8794"
+            android:textSize="10sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

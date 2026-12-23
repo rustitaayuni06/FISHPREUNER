@@ -10,9 +10,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+
 import com.example.fishpreuner.adapter.PesananUmkmAdapter
-import com.example.fishpreuner.core.network.ApiClient
 import com.example.fishpreuner.data.remote.dto.PesananUmkmDto
+import com.example.fishpreuner.data.repository.PesananUmkmRepository
+
 import kotlinx.coroutines.launch
 
 class PesananUmkmActivity : AppCompatActivity() {
@@ -24,7 +26,10 @@ class PesananUmkmActivity : AppCompatActivity() {
 
     private lateinit var adapter: PesananUmkmAdapter
 
-    private val semuaPesanan = mutableListOf<PesananUmkmDto>()
+    private val repository = PesananUmkmRepository()
+
+    private val semuaPesanan =
+        mutableListOf<PesananUmkmDto>()
 
     private var statusAktif = "semua"
 
@@ -32,84 +37,142 @@ class PesananUmkmActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pesanan_umkm)
 
-        // Inisialisasi komponen.
-        recyclerPesanan = findViewById(R.id.recyclerPesanan)
-        txtJumlahPesanan = findViewById(R.id.txtJumlahPesanan)
-        txtPesananKosong = findViewById(R.id.txtPesananKosong)
-        btnRefreshPesanan = findViewById(R.id.btnRefreshPesanan)
-
-        // Menyiapkan RecyclerView.
-        adapter = PesananUmkmAdapter(mutableListOf()) { pesanan ->
-            Toast.makeText(
-                this,
-                "Pesanan ${pesanan.nomor_pesanan}",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-
-        recyclerPesanan.layoutManager = LinearLayoutManager(this)
-        recyclerPesanan.adapter = adapter
-
-        // Navigasi menu bawah.
+        inisialisasiView()
+        aturRecyclerView()
         aturNavigasi()
+        aturTabPesanan()
 
-        // Tombol refresh.
         btnRefreshPesanan.setOnClickListener {
             ambilPesanan()
         }
 
-        // Filter status pesanan.
-        aturTabPesanan()
-
-        // Mengambil data awal.
         ambilPesanan()
     }
 
+    // ==========================================
+    // INISIALISASI VIEW
+    // ==========================================
+
+    private fun inisialisasiView() {
+
+        recyclerPesanan =
+            findViewById(R.id.recyclerPesanan)
+
+        txtJumlahPesanan =
+            findViewById(R.id.txtJumlahPesanan)
+
+        txtPesananKosong =
+            findViewById(R.id.txtPesananKosong)
+
+        btnRefreshPesanan =
+            findViewById(R.id.btnRefreshPesanan)
+    }
+
+    // ==========================================
+    // RECYCLERVIEW
+    // ==========================================
+
+    private fun aturRecyclerView() {
+
+        adapter = PesananUmkmAdapter(
+            mutableListOf()
+        ) { pesanan ->
+
+            // Membuka halaman detail pesanan
+            val intent = Intent(
+                this,
+                DetailPesananUmkmActivity::class.java
+            )
+
+            // Mengirim ID pesanan ke halaman detail
+            intent.putExtra(
+                "id_pesanan",
+                pesanan.id_pesanan
+            )
+
+            startActivity(intent)
+        }
+
+        recyclerPesanan.layoutManager =
+            LinearLayoutManager(this)
+
+        recyclerPesanan.adapter = adapter
+    }
+
+    // ==========================================
+    // NAVIGASI
+    // ==========================================
+
     private fun aturNavigasi() {
 
-        findViewById<View>(R.id.navBeranda).setOnClickListener {
-            bukaHalaman(DashboardUmkmActivity::class.java)
-        }
+        findViewById<View>(R.id.navBeranda)
+            .setOnClickListener {
+                bukaHalaman(
+                    DashboardUmkmActivity::class.java
+                )
+            }
 
-        findViewById<View>(R.id.navProduk).setOnClickListener {
-            bukaHalaman(ProdukUmkmActivity::class.java)
-        }
+        findViewById<View>(R.id.navProduk)
+            .setOnClickListener {
+                bukaHalaman(
+                    ProdukUmkmActivity::class.java
+                )
+            }
 
-        findViewById<View>(R.id.navPesanan).setOnClickListener {
-            // Sudah berada di halaman Pesanan.
-        }
+        findViewById<View>(R.id.navPesanan)
+            .setOnClickListener {
+                // Sudah berada di halaman pesanan.
+            }
 
-        findViewById<View>(R.id.navStok).setOnClickListener {
-            bukaHalaman(StokUmkmActivity::class.java)
-        }
+        findViewById<View>(R.id.navStok)
+            .setOnClickListener {
+                bukaHalaman(
+                    StokUmkmActivity::class.java
+                )
+            }
 
-        findViewById<View>(R.id.navProfil).setOnClickListener {
-            bukaHalaman(ProfilUmkmActivity::class.java)
-        }
+        findViewById<View>(R.id.navProfil)
+            .setOnClickListener {
+                bukaHalaman(
+                    ProfilUmkmActivity::class.java
+                )
+            }
     }
 
     private fun bukaHalaman(halaman: Class<*>) {
+
         val intent = Intent(this, halaman)
+
         startActivity(intent)
         finish()
     }
 
+    // ==========================================
+    // TOKEN AUTENTIKASI
+    // ==========================================
+
     private fun token(): String? {
+
         return getSharedPreferences(
             "fishpreuner_session",
             MODE_PRIVATE
         ).getString("access_token", null)
     }
 
-    // Mengambil daftar pesanan dari Laravel.
+    // ==========================================
+    // MENGAMBIL PESANAN DARI BACKEND
+    // ==========================================
+
     private fun ambilPesanan() {
 
         val accessToken = token()
 
         if (accessToken.isNullOrBlank()) {
+
             tampilkanPesan(
                 "Sesi login tidak ditemukan. Silakan login kembali."
             )
+
             finish()
             return
         }
@@ -118,11 +181,13 @@ class PesananUmkmActivity : AppCompatActivity() {
         btnRefreshPesanan.alpha = 0.5f
 
         lifecycleScope.launch {
+
             try {
 
-                val response = ApiClient.apiService.getPesananUmkm(
-                    "Bearer $accessToken"
-                )
+                val response =
+                    repository.getPesananUmkm(
+                        "Bearer $accessToken"
+                    )
 
                 if (response.isSuccessful) {
 
@@ -139,6 +204,7 @@ class PesananUmkmActivity : AppCompatActivity() {
                         tampilkanPesananSesuaiTab()
 
                     } else {
+
                         tampilkanPesan(
                             hasil?.message
                                 ?: "Data pesanan gagal dimuat."
@@ -146,8 +212,15 @@ class PesananUmkmActivity : AppCompatActivity() {
                     }
 
                 } else {
+
+                    val pesanError =
+                        response.errorBody()
+                            ?.string()
+                            ?.takeIf { it.isNotBlank() }
+
                     tampilkanPesan(
-                        "Gagal mengambil pesanan. HTTP ${response.code()}"
+                        pesanError
+                            ?: "Gagal mengambil pesanan. HTTP ${response.code()}"
                     )
                 }
 
@@ -165,44 +238,61 @@ class PesananUmkmActivity : AppCompatActivity() {
         }
     }
 
-    // Mengatur filter tab pesanan.
+    // ==========================================
+    // FILTER TAB PESANAN
+    // ==========================================
+
     private fun aturTabPesanan() {
 
         findViewById<TextView>(R.id.tabSemuaPesanan)
             .setOnClickListener {
+
                 statusAktif = "semua"
+
                 tampilkanPesananSesuaiTab()
             }
 
         findViewById<TextView>(R.id.tabPesananBaru)
             .setOnClickListener {
+
                 statusAktif = "menunggu_konfirmasi"
+
                 tampilkanPesananSesuaiTab()
             }
 
         findViewById<TextView>(R.id.tabDiproses)
             .setOnClickListener {
+
                 statusAktif = "diproses"
+
                 tampilkanPesananSesuaiTab()
             }
 
         findViewById<TextView>(R.id.tabSiapDiterima)
             .setOnClickListener {
+
                 statusAktif = "siap_diterima"
+
                 tampilkanPesananSesuaiTab()
             }
 
         findViewById<TextView>(R.id.tabSelesai)
             .setOnClickListener {
+
                 statusAktif = "selesai"
+
                 tampilkanPesananSesuaiTab()
             }
     }
 
-    // Menampilkan pesanan berdasarkan tab yang dipilih.
+    // ==========================================
+    // MENAMPILKAN PESANAN BERDASARKAN STATUS
+    // ==========================================
+
     private fun tampilkanPesananSesuaiTab() {
 
         val daftarFilter = when (statusAktif) {
+
             "semua" -> semuaPesanan
 
             else -> semuaPesanan.filter {
@@ -219,17 +309,29 @@ class PesananUmkmActivity : AppCompatActivity() {
             "${daftarFilter.size} Pesanan"
 
         if (daftarFilter.isEmpty()) {
-            txtPesananKosong.visibility = View.VISIBLE
-            recyclerPesanan.visibility = View.GONE
+
+            txtPesananKosong.visibility =
+                View.VISIBLE
+
+            recyclerPesanan.visibility =
+                View.GONE
+
         } else {
-            txtPesananKosong.visibility = View.GONE
-            recyclerPesanan.visibility = View.VISIBLE
+
+            txtPesananKosong.visibility =
+                View.GONE
+
+            recyclerPesanan.visibility =
+                View.VISIBLE
         }
 
         perbaruiTampilanTab()
     }
 
-    // Mengatur warna tab aktif dan tidak aktif.
+    // ==========================================
+    // TAMPILAN TAB AKTIF
+    // ==========================================
+
     private fun perbaruiTampilanTab() {
 
         val semuaTab = listOf(
@@ -241,6 +343,7 @@ class PesananUmkmActivity : AppCompatActivity() {
         )
 
         semuaTab.forEach { id ->
+
             findViewById<TextView>(id)
                 .setBackgroundResource(
                     R.drawable.bg_tab_pesanan
@@ -248,12 +351,24 @@ class PesananUmkmActivity : AppCompatActivity() {
         }
 
         val tabAktif = when (statusAktif) {
-            "semua" -> R.id.tabSemuaPesanan
-            "menunggu_konfirmasi" -> R.id.tabPesananBaru
-            "diproses" -> R.id.tabDiproses
-            "siap_diterima" -> R.id.tabSiapDiterima
-            "selesai" -> R.id.tabSelesai
-            else -> R.id.tabSemuaPesanan
+
+            "semua" ->
+                R.id.tabSemuaPesanan
+
+            "menunggu_konfirmasi" ->
+                R.id.tabPesananBaru
+
+            "diproses" ->
+                R.id.tabDiproses
+
+            "siap_diterima" ->
+                R.id.tabSiapDiterima
+
+            "selesai" ->
+                R.id.tabSelesai
+
+            else ->
+                R.id.tabSemuaPesanan
         }
 
         findViewById<TextView>(tabAktif)
@@ -262,7 +377,12 @@ class PesananUmkmActivity : AppCompatActivity() {
             )
     }
 
+    // ==========================================
+    // PESAN
+    // ==========================================
+
     private fun tampilkanPesan(pesan: String) {
+
         Toast.makeText(
             this,
             pesan,

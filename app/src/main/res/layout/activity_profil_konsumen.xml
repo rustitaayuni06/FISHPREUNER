@@ -3,8 +3,22 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F7F8FA">
+    android:background="#F8F9FB">
 
+    <!-- HEADER -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:gravity="center_vertical"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:background="#0D2748"
+        android:text="Profil &amp; Pengaturan"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- KONTEN -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -18,47 +32,34 @@
             android:orientation="vertical"
             android:paddingBottom="20dp">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="#0B2344"
-                android:paddingStart="20dp"
-                android:paddingTop="24dp"
-                android:paddingEnd="20dp"
-                android:paddingBottom="24dp"
-                android:text="Profil &amp; Pengaturan"
-                android:textColor="#FFFFFF"
-                android:textSize="21sp"
-                android:textStyle="bold" />
-
             <!-- KARTU PROFIL -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="16dp"
-                android:background="#FFFFFF"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_dashboard_card"
                 android:elevation="2dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="16dp">
+                android:padding="14dp">
 
                 <TextView
                     android:id="@+id/tvInisialKonsumen"
-                    android:layout_width="58dp"
-                    android:layout_height="58dp"
-                    android:background="#DCEAF7"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_avatar_konsumen"
                     android:gravity="center"
                     android:text="K"
-                    android:textColor="#174A7C"
-                    android:textSize="22sp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
@@ -68,26 +69,26 @@
                         android:layout_height="wrap_content"
                         android:text="Nama Konsumen"
                         android:textColor="#172B35"
-                        android:textSize="16sp"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvEmailKonsumen"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="3dp"
                         android:text="email@example.com"
                         android:textColor="#667085"
-                        android:textSize="12sp" />
+                        android:textSize="10sp" />
 
                     <TextView
                         android:id="@+id/tvTeleponKonsumen"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Nomor telepon belum diisi"
+                        android:layout_marginTop="3dp"
+                        android:text="Nomor telepon"
                         android:textColor="#667085"
-                        android:textSize="12sp" />
+                        android:textSize="10sp" />
 
                 </LinearLayout>
 
@@ -95,170 +96,179 @@
                     android:id="@+id/btnUbahProfil"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="#E8F0F8"
+                    android:background="@drawable/bg_dashboard_card"
                     android:clickable="true"
                     android:focusable="true"
                     android:paddingStart="12dp"
-                    android:paddingTop="8dp"
+                    android:paddingTop="7dp"
                     android:paddingEnd="12dp"
-                    android:paddingBottom="8dp"
+                    android:paddingBottom="7dp"
                     android:text="Ubah"
                     android:textColor="#174A7C"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
             </LinearLayout>
 
-            <!-- PENGATURAN AKUN -->
-            <TextView
+            <!-- KARTU MENU PENGATURAN -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="18dp"
-                android:layout_marginTop="26dp"
-                android:layout_marginEnd="18dp"
-                android:text="Pengaturan Akun"
-                android:textColor="#172B35"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_dashboard_card"
+                android:orientation="vertical">
 
-            <LinearLayout
-                android:id="@+id/menuNotifikasiKonsumen"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="16dp"
-                android:background="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp">
+                <!-- NOTIFIKASI PESANAN -->
+                <LinearLayout
+                    android:id="@+id/menuNotifikasiKonsumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Notifikasi Pesanan"
-                    android:textColor="#263746"
-                    android:textSize="14sp" />
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_notification"
+                        android:contentDescription="Notifikasi Pesanan"
+                        android:tint="#0D2748" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#667085"
-                    android:textSize="25sp" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="10dp"
+                        android:text="Notifikasi Pesanan"
+                        android:textColor="#263746"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#667085"
+                        android:textSize="23sp" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E9EDF2" />
+
+                <!-- PENGATURAN LOKASI GPS -->
+                <LinearLayout
+                    android:id="@+id/menuLokasiKonsumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/outline_location_on_24"
+                        android:contentDescription="Lokasi GPS"
+                        android:tint="#0D2748" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="10dp"
+                        android:text="Pengaturan Lokasi GPS"
+                        android:textColor="#263746"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#667085"
+                        android:textSize="23sp" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E9EDF2" />
+
+                <!-- PINDAI QR -->
+                <LinearLayout
+                    android:id="@+id/menuPindaiQrKonsumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/baseline_qr_code_scanner_24"
+                        android:contentDescription="Pindai QR Ketertelusuran"
+                        android:tint="#0D2748" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="10dp"
+                        android:text="Pindai QR Ketertelusuran"
+                        android:textColor="#263746"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#667085"
+                        android:textSize="23sp" />
+
+                </LinearLayout>
 
             </LinearLayout>
 
-            <LinearLayout
-                android:id="@+id/menuLokasiKonsumen"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16dp"
-                android:background="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Pengaturan Lokasi GPS"
-                    android:textColor="#263746"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#667085"
-                    android:textSize="25sp" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/menuPindaiQrKonsumen"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16dp"
-                android:background="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Pindai QR Ketertelusuran"
-                    android:textColor="#263746"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#667085"
-                    android:textSize="25sp" />
-
-            </LinearLayout>
-
-            <!-- ALAMAT -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="18dp"
-                android:layout_marginTop="24dp"
-                android:text="Alamat Pengiriman"
-                android:textColor="#172B35"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
+            <!-- ALAMAT UNTUK ACTIVITY -->
             <TextView
                 android:id="@+id/tvAlamatKonsumen"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="16dp"
-                android:background="#FFFFFF"
-                android:padding="16dp"
-                android:text="Alamat belum diisi"
-                android:textColor="#667085"
-                android:textSize="13sp" />
+                android:visibility="gone" />
 
-            <!-- LOGOUT -->
+            <!-- TOMBOL LOGOUT MEMBULAT -->
             <TextView
                 android:id="@+id/btnLogoutKonsumen"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="28dp"
-                android:layout_marginEnd="16dp"
-                android:background="#FDECEC"
+                android:layout_height="43dp"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_button_logout"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
                 android:text="Logout"
-                android:textColor="#D32F2F"
-                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
+
     </ScrollView>
 
     <!-- BOTTOM NAVIGATION -->

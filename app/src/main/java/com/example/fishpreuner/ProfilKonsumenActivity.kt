@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.fishpreuner.core.network.ApiClient
 import com.example.fishpreuner.data.remote.dto.ProfilKonsumenDto
 import com.example.fishpreuner.data.remote.dto.UpdateProfilKonsumenRequest
+import com.example.fishpreuner.ui.ScanQrKonsumenActivity
 import kotlinx.coroutines.launch
 
 class ProfilKonsumenActivity : AppCompatActivity() {
@@ -54,82 +55,100 @@ class ProfilKonsumenActivity : AppCompatActivity() {
             return
         }
 
-        findViewById<TextView>(R.id.btnUbahProfil).setOnClickListener {
-            tampilkanDialogUbahProfil()
-        }
+        // TOMBOL UBAH PROFIL
+        findViewById<TextView>(R.id.btnUbahProfil)
+            .setOnClickListener {
+                tampilkanDialogUbahProfil()
+            }
 
-        findViewById<TextView>(R.id.btnLogoutKonsumen).setOnClickListener {
-            konfirmasiLogout()
-        }
+        // TOMBOL LOGOUT
+        findViewById<TextView>(R.id.btnLogoutKonsumen)
+            .setOnClickListener {
+                konfirmasiLogout()
+            }
 
+        // MENU NOTIFIKASI
         findViewById<LinearLayout>(R.id.menuNotifikasiKonsumen)
             .setOnClickListener {
-                Toast.makeText(
-                    this,
-                    "Fitur notifikasi pesanan belum dihubungkan.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                startActivity(
+                    Intent(
+                        this,
+                        NotifikasiPesananActivity::class.java
+                    )
+                )
             }
 
+        // MENU PENGATURAN LOKASI GPS
         findViewById<LinearLayout>(R.id.menuLokasiKonsumen)
             .setOnClickListener {
-                Toast.makeText(
-                    this,
-                    "Pengaturan lokasi GPS akan dihubungkan pada tahap berikutnya.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                startActivity(
+                    Intent(
+                        this,
+                        LokasiKonsumenActivity::class.java
+                    )
+                )
             }
 
+        // MENU PINDAI QR KETERTELUSURAN
         findViewById<LinearLayout>(R.id.menuPindaiQrKonsumen)
+            .setOnClickListener {
+                startActivity(
+                    Intent(
+                        this,
+                        ScanQrKonsumenActivity::class.java
+                    )
+                )
+            }
+
+        // NAVIGASI BAWAH
+        findViewById<TextView>(R.id.navBerandaProfil)
+            .setOnClickListener {
+                finish()
+            }
+
+        findViewById<TextView>(R.id.navProfilAktif)
+            .setOnClickListener {
+                ambilProfilKonsumen()
+            }
+
+        findViewById<TextView>(R.id.navJelajahiProfil)
             .setOnClickListener {
                 Toast.makeText(
                     this,
-                    "Fitur pindai QR akan dihubungkan pada tahap berikutnya.",
+                    "Menu Jelajahi belum dihubungkan.",
                     Toast.LENGTH_SHORT
                 ).show()
             }
 
-        findViewById<TextView>(R.id.navBerandaProfil).setOnClickListener {
-            finish()
-        }
+        findViewById<TextView>(R.id.navKeranjangProfil)
+            .setOnClickListener {
+                Toast.makeText(
+                    this,
+                    "Menu Keranjang belum dihubungkan.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
 
-        findViewById<TextView>(R.id.navProfilAktif).setOnClickListener {
-            ambilProfilKonsumen()
-        }
-
-        findViewById<TextView>(R.id.navJelajahiProfil).setOnClickListener {
-            Toast.makeText(
-                this,
-                "Menu Jelajahi belum dihubungkan.",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-
-        findViewById<TextView>(R.id.navKeranjangProfil).setOnClickListener {
-            Toast.makeText(
-                this,
-                "Menu Keranjang belum dihubungkan.",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-
-        findViewById<TextView>(R.id.navPesananProfil).setOnClickListener {
-            Toast.makeText(
-                this,
-                "Menu Pesanan belum dihubungkan.",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
+        findViewById<TextView>(R.id.navPesananProfil)
+            .setOnClickListener {
+                Toast.makeText(
+                    this,
+                    "Menu Pesanan belum dihubungkan.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
 
         ambilProfilKonsumen()
     }
 
+    // MENGAMBIL DATA PROFIL DARI LARAVEL
     private fun ambilProfilKonsumen() {
         lifecycleScope.launch {
             try {
-                val response = ApiClient.apiService.getProfilKonsumen(
-                    "Bearer $accessToken"
-                )
+                val response =
+                    ApiClient.apiService.getProfilKonsumen(
+                        "Bearer $accessToken"
+                    )
 
                 if (response.isSuccessful) {
                     val profil = response.body()?.data
@@ -161,6 +180,7 @@ class ProfilKonsumenActivity : AppCompatActivity() {
                         kembaliKeLogin()
                     }
                 }
+
             } catch (e: Exception) {
                 Toast.makeText(
                     this@ProfilKonsumenActivity,
@@ -171,7 +191,9 @@ class ProfilKonsumenActivity : AppCompatActivity() {
         }
     }
 
+    // MENAMPILKAN DATA PROFIL
     private fun tampilkanProfil(profil: ProfilKonsumenDto) {
+
         tvNama.text = profil.nama
         tvEmail.text = profil.email
 
@@ -190,7 +212,9 @@ class ProfilKonsumenActivity : AppCompatActivity() {
             ?: "K"
     }
 
+    // DIALOG EDIT PROFIL
     private fun tampilkanDialogUbahProfil() {
+
         val profil = profilSaatIni
 
         if (profil == null) {
@@ -243,12 +267,19 @@ class ProfilKonsumenActivity : AppCompatActivity() {
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener {
-                    val nama = inputNama.text.toString().trim()
-                    val telepon = inputTelepon.text.toString().trim()
-                    val alamat = inputAlamat.text.toString().trim()
+
+                    val nama =
+                        inputNama.text.toString().trim()
+
+                    val telepon =
+                        inputTelepon.text.toString().trim()
+
+                    val alamat =
+                        inputAlamat.text.toString().trim()
 
                     if (nama.isBlank()) {
-                        inputNama.error = "Nama tidak boleh kosong"
+                        inputNama.error =
+                            "Nama tidak boleh kosong"
                         return@setOnClickListener
                     }
 
@@ -276,6 +307,7 @@ class ProfilKonsumenActivity : AppCompatActivity() {
         dialog.show()
     }
 
+    // MENYIMPAN PERUBAHAN PROFIL
     private fun simpanPerubahanProfil(
         nama: String,
         telepon: String,
@@ -289,10 +321,11 @@ class ProfilKonsumenActivity : AppCompatActivity() {
                     alamat = alamat.ifBlank { null }
                 )
 
-                val response = ApiClient.apiService.updateProfilKonsumen(
-                    authorization = "Bearer $accessToken",
-                    request = request
-                )
+                val response =
+                    ApiClient.apiService.updateProfilKonsumen(
+                        authorization = "Bearer $accessToken",
+                        request = request
+                    )
 
                 if (response.isSuccessful) {
                     val profilBaru = response.body()?.data
@@ -309,6 +342,7 @@ class ProfilKonsumenActivity : AppCompatActivity() {
                         "Profil berhasil diperbarui.",
                         Toast.LENGTH_SHORT
                     ).show()
+
                 } else {
                     Toast.makeText(
                         this@ProfilKonsumenActivity,
@@ -316,6 +350,7 @@ class ProfilKonsumenActivity : AppCompatActivity() {
                         Toast.LENGTH_LONG
                     ).show()
                 }
+
             } catch (e: Exception) {
                 Toast.makeText(
                     this@ProfilKonsumenActivity,
@@ -326,6 +361,7 @@ class ProfilKonsumenActivity : AppCompatActivity() {
         }
     }
 
+    // KONFIRMASI LOGOUT
     private fun konfirmasiLogout() {
         AlertDialog.Builder(this)
             .setTitle("Logout")
@@ -339,12 +375,14 @@ class ProfilKonsumenActivity : AppCompatActivity() {
             .show()
     }
 
+    // PROSES LOGOUT
     private fun prosesLogout() {
         lifecycleScope.launch {
             try {
-                val response = ApiClient.apiService.logout(
-                    "Bearer $accessToken"
-                )
+                val response =
+                    ApiClient.apiService.logout(
+                        "Bearer $accessToken"
+                    )
 
                 if (
                     response.isSuccessful &&
@@ -362,6 +400,7 @@ class ProfilKonsumenActivity : AppCompatActivity() {
                     ).show()
 
                     kembaliKeLogin()
+
                 } else {
                     Toast.makeText(
                         this@ProfilKonsumenActivity,
@@ -369,6 +408,7 @@ class ProfilKonsumenActivity : AppCompatActivity() {
                         Toast.LENGTH_LONG
                     ).show()
                 }
+
             } catch (e: Exception) {
                 Toast.makeText(
                     this@ProfilKonsumenActivity,
@@ -379,8 +419,12 @@ class ProfilKonsumenActivity : AppCompatActivity() {
         }
     }
 
+    // KEMBALI KE HALAMAN LOGIN
     private fun kembaliKeLogin() {
-        val intent = Intent(this, LoginActivity::class.java).apply {
+        val intent = Intent(
+            this,
+            LoginActivity::class.java
+        ).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_CLEAR_TASK
         }

@@ -4,7 +4,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
+    android:layout_marginStart="2dp"
+    android:layout_marginEnd="2dp"
+    android:layout_marginTop="5dp"
+    android:layout_marginBottom="7dp"
     app:cardBackgroundColor="#FFFFFF"
     app:cardCornerRadius="16dp"
     app:cardElevation="2dp">
@@ -23,17 +26,18 @@
 
             <ImageView
                 android:id="@+id/imgFotoProduk"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:background="#F1F5F9"
                 android:scaleType="centerCrop"
-                android:src="@drawable/ic_produk_24"
+                android:src="@drawable/logo_fishpreuner"
                 android:contentDescription="Foto produk"/>
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="12dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -41,156 +45,164 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Nama Produk"
-                    android:textColor="#202124"
+                    android:textColor="#0D2748"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:maxLines="2"
+                    android:ellipsize="end"/>
 
                 <TextView
                     android:id="@+id/txtKategoriHarga"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="Kategori · Rp 35.000"
+                    android:layout_marginTop="5dp"
+                    android:text="Kategori • Rp0"
                     android:textColor="#64748B"
-                    android:textSize="11sp"/>
+                    android:textSize="11sp"
+                    android:maxLines="2"/>
 
+                <TextView
+                    android:id="@+id/txtStatusProduk"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/bg_status_produk"
+                    android:text="Tersedia"
+                    android:textColor="#15803D"
+                    android:textSize="10sp"
+                    android:textStyle="bold"/>
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/txtStatusProduk"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="#DDF7E8"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="5dp"
-                android:text="Aktif"
-                android:textColor="#087443"
-                android:textSize="10sp"/>
-
         </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="10dp"
+            android:background="#E2E8F0"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="horizontal"
-            android:weightSum="3">
+            android:orientation="horizontal">
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginEnd="5dp"
-                android:background="#F1EFF2"
-                android:gravity="center"
-                android:orientation="vertical">
-
+                android:orientation="vertical"
+                android:padding="9dp"
+                android:background="@drawable/bg_stok_fisik">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Fisik"
+                    android:text="Stok Fisik"
                     android:textColor="#64748B"
                     android:textSize="10sp"/>
-
                 <TextView
                     android:id="@+id/txtStokFisik"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="28 pak"
+                    android:layout_marginTop="4dp"
+                    android:text="0"
                     android:textColor="#0D2748"
-                    android:textSize="13sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"/>
-
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginHorizontal="3dp"
-                android:background="#E8F9EE"
-                android:gravity="center"
-                android:orientation="vertical">
-
+                android:layout_marginStart="6dp"
+                android:orientation="vertical"
+                android:padding="9dp"
+                android:background="@drawable/bg_stok_tersedia">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Tersedia"
-                    android:textColor="#087443"
+                    android:textColor="#15803D"
                     android:textSize="10sp"/>
-
                 <TextView
                     android:id="@+id/txtStokTersedia"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="24 pak"
-                    android:textColor="#087443"
-                    android:textSize="13sp"
+                    android:layout_marginTop="4dp"
+                    android:text="0"
+                    android:textColor="#166534"
+                    android:textSize="15sp"
                     android:textStyle="bold"/>
-
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="5dp"
-                android:background="#FDE9E8"
-                android:gravity="center"
-                android:orientation="vertical">
-
+                android:layout_marginStart="6dp"
+                android:orientation="vertical"
+                android:padding="9dp"
+                android:background="@drawable/bg_stok_kedaluwarsa">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Kedaluwarsa"
-                    android:textColor="#B42318"
+                    android:textColor="#B91C1C"
                     android:textSize="10sp"/>
-
                 <TextView
                     android:id="@+id/txtStokKedaluwarsa"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="4 pak"
-                    android:textColor="#B42318"
-                    android:textSize="13sp"
+                    android:layout_marginTop="4dp"
+                    android:text="0"
+                    android:textColor="#991B1B"
+                    android:textSize="15sp"
                     android:textStyle="bold"/>
-
             </LinearLayout>
-
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="end"
+            android:layout_height="42dp"
+            android:layout_marginTop="12dp"
             android:orientation="horizontal">
 
-            <TextView
+            <Button
                 android:id="@+id/btnKelolaBatch"
-                android:layout_width="wrap_content"
-                android:layout_height="32dp"
-                android:background="@drawable/bg_tab_pesanan"
-                android:gravity="center"
-                android:paddingHorizontal="12dp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:text="Kelola Batch"
-                android:textColor="#0D2748"
-                android:textSize="11sp"/>
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:backgroundTint="#0D2748"/>
 
-            <TextView
+            <Button
                 android:id="@+id/btnHapusStok"
-                android:layout_width="wrap_content"
-                android:layout_height="32dp"
-                android:layout_marginStart="7dp"
-                android:background="@drawable/bg_tab_pesanan"
-                android:gravity="center"
-                android:paddingHorizontal="12dp"
-                android:text="Hapus"
-                android:textColor="#D92D20"
-                android:textSize="11sp"/>
-
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Hapus Produk"
+                android:textAllCaps="false"
+                android:textColor="#DC2626"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:backgroundTint="#FEE2E2"/>
         </LinearLayout>
-
     </LinearLayout>
-
 </androidx.cardview.widget.CardView>

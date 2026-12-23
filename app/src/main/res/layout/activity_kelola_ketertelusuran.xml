@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F3F6FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:background="#FFFFFF">
+
+        <TextView
+            android:id="@+id/btnKembaliKetertelusuran"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="‹"
+            android:textSize="30sp"
+            android:textColor="#17465C"
+            android:paddingEnd="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ketertelusuran Produk"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#17465C" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Informasi Ketertelusuran"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#17465C" />
+
+            <TextView
+                android:id="@+id/txtKodeBatchKetertelusuran"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Kode Batch: -"
+                android:textSize="14sp"
+                android:textColor="#64748B"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="22dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Asal Bahan Baku"
+                android:textColor="#17465C"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/edtAsalBahanBaku"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:hint="Contoh: Ikan lele dari pembudidaya lokal"
+                android:inputType="textCapSentences|textMultiLine"
+                android:gravity="top|start"
+                android:padding="12dp"
+                android:background="@android:drawable/edit_text"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="18dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Identitas Produsen"
+                android:textColor="#17465C"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/edtIdentitasProdusen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:hint="Masukkan nama produsen atau pemasok"
+                android:inputType="textCapSentences"
+                android:padding="12dp"
+                android:background="@android:drawable/edit_text"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="18dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Lokasi Produksi"
+                android:textColor="#17465C"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/edtLokasiProduksi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:hint="Contoh: Pekanbaru, Riau"
+                android:inputType="textCapSentences|textMultiLine"
+                android:gravity="top|start"
+                android:padding="12dp"
+                android:background="@android:drawable/edit_text"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="28dp" />
+
+            <Button
+                android:id="@+id/btnSimpanKetertelusuran"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Simpan Informasi"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#00965E" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

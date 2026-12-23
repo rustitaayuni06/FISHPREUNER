@@ -1,6 +1,7 @@
 package com.example.fishpreuner
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -9,6 +10,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -36,10 +39,21 @@ class ProdukUmkmActivity : AppCompatActivity() {
     private var statusAktif = "Semua Status"
     private var urutanAktif = "Terbaru"
 
-    private val daftarKategori = mutableListOf("Semua Kategori")
+    private val daftarKategori =
+        mutableListOf("Semua Kategori")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+
+        window.statusBarColor = Color.rgb(13, 39, 72)
+
+        WindowInsetsControllerCompat(
+            window,
+            window.decorView
+        ).isAppearanceLightStatusBars = false
+
         setContentView(R.layout.activity_produk_umkm)
 
         recyclerProduk = findViewById(R.id.recyclerProduk)
@@ -57,12 +71,36 @@ class ProdukUmkmActivity : AppCompatActivity() {
                     this,
                     EditProdukUmkmActivity::class.java
                 ).apply {
-                    putExtra(DetailProdukUmkmActivity.EXTRA_ID, produk.id)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_NAMA, produk.namaProduk)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_KATEGORI, produk.kategori)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_HARGA, produk.harga)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_FOTO, produk.foto)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_DESKRIPSI, produk.deskripsi)
+
+                    putExtra(
+                        DetailProdukUmkmActivity.EXTRA_ID,
+                        produk.id
+                    )
+
+                    putExtra(
+                        DetailProdukUmkmActivity.EXTRA_NAMA,
+                        produk.namaProduk
+                    )
+
+                    putExtra(
+                        DetailProdukUmkmActivity.EXTRA_KATEGORI,
+                        produk.kategori
+                    )
+
+                    putExtra(
+                        DetailProdukUmkmActivity.EXTRA_HARGA,
+                        produk.harga
+                    )
+
+                    putExtra(
+                        DetailProdukUmkmActivity.EXTRA_FOTO,
+                        produk.foto
+                    )
+
+                    putExtra(
+                        DetailProdukUmkmActivity.EXTRA_DESKRIPSI,
+                        produk.deskripsi
+                    )
                 }
 
                 startActivity(intentEdit)
@@ -74,48 +112,48 @@ class ProdukUmkmActivity : AppCompatActivity() {
 
             onDetailClick = { produk ->
 
-                val intent = Intent(
+                val intentBatch = Intent(
                     this,
-                    DetailProdukUmkmActivity::class.java
+                    KelolaBatchActivity::class.java
                 ).apply {
-                    putExtra(DetailProdukUmkmActivity.EXTRA_ID, produk.id)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_NAMA, produk.namaProduk)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_KATEGORI, produk.kategori)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_HARGA, produk.harga)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_FOTO, produk.foto)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_DESKRIPSI, produk.deskripsi)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_STOK_FISIK, produk.stokFisik)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_STOK_TERSEDIA, produk.stokTersedia)
-                    putExtra(DetailProdukUmkmActivity.EXTRA_STOK_KEDALUWARSA, produk.stokKedaluwarsa)
+
+                    putExtra("id_produk", produk.id)
+                    putExtra("nama_produk", produk.namaProduk)
                 }
 
-                startActivity(intent)
+                startActivity(intentBatch)
             }
         )
 
-        recyclerProduk.layoutManager = LinearLayoutManager(this)
+        recyclerProduk.layoutManager =
+            LinearLayoutManager(this)
+
         recyclerProduk.adapter = adapterProduk
 
-        edtCariProduk.addTextChangedListener(object : android.text.TextWatcher {
+        edtCariProduk.addTextChangedListener(
+            object : android.text.TextWatcher {
 
-            override fun beforeTextChanged(
-                s: CharSequence?,
-                start: Int,
-                count: Int,
-                after: Int
-            ) = Unit
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) = Unit
 
-            override fun onTextChanged(
-                s: CharSequence?,
-                start: Int,
-                before: Int,
-                count: Int
-            ) {
-                terapkanFilter()
+                override fun onTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int
+                ) {
+                    terapkanFilter()
+                }
+
+                override fun afterTextChanged(
+                    s: android.text.Editable?
+                ) = Unit
             }
-
-            override fun afterTextChanged(s: android.text.Editable?) = Unit
-        })
+        )
 
         btnFilterKategori.setOnClickListener {
             tampilkanPilihanKategori()
@@ -129,9 +167,15 @@ class ProdukUmkmActivity : AppCompatActivity() {
             tampilkanPilihanUrutan()
         }
 
-        findViewById<Button>(R.id.btnTambahProduk).setOnClickListener {
+        findViewById<Button>(
+            R.id.btnTambahProduk
+        ).setOnClickListener {
+
             startActivity(
-                Intent(this, TambahProdukUmkmActivity::class.java)
+                Intent(
+                    this,
+                    TambahProdukUmkmActivity::class.java
+                )
             )
         }
 
@@ -145,6 +189,7 @@ class ProdukUmkmActivity : AppCompatActivity() {
     }
 
     private fun token(): String? {
+
         return getSharedPreferences(
             "fishpreuner_session",
             MODE_PRIVATE
@@ -152,32 +197,42 @@ class ProdukUmkmActivity : AppCompatActivity() {
     }
 
     private fun muatKategori() {
+
         val accessToken = token()
 
         if (accessToken.isNullOrBlank()) return
 
         lifecycleScope.launch {
-            try {
-                val response = ApiClient.apiService.getKategori(
-                    "Bearer $accessToken"
-                )
 
-                if (response.isSuccessful &&
+            try {
+
+                val response =
+                    ApiClient.apiService.getKategori(
+                        "Bearer $accessToken"
+                    )
+
+                if (
+                    response.isSuccessful &&
                     response.body()?.success == true
                 ) {
+
                     daftarKategori.clear()
                     daftarKategori.add("Semua Kategori")
 
                     response.body()?.data.orEmpty().forEach {
                         daftarKategori.add(it.nama_kategori)
                     }
+
                 } else {
+
                     tampilkanPesan(
-                        response.body()?.message ?: "Kategori gagal dimuat"
+                        response.body()?.message
+                            ?: "Kategori gagal dimuat"
                     )
                 }
 
             } catch (e: Exception) {
+
                 tampilkanPesan(
                     "Koneksi kategori gagal: ${e.message}"
                 )
@@ -186,40 +241,55 @@ class ProdukUmkmActivity : AppCompatActivity() {
     }
 
     private fun muatProdukDariApi() {
+
         val accessToken = token()
 
         if (accessToken.isNullOrBlank()) {
+
             tampilkanPesan(
                 "Token tidak ditemukan. Silakan login kembali."
             )
+
             return
         }
 
         lifecycleScope.launch {
-            try {
-                val response = ApiClient.apiService.getProdukSaya(
-                    "Bearer $accessToken"
-                )
 
-                if (response.isSuccessful &&
+            try {
+
+                val response =
+                    ApiClient.apiService.getProdukSaya(
+                        "Bearer $accessToken"
+                    )
+
+                if (
+                    response.isSuccessful &&
                     response.body()?.success == true
                 ) {
-                    val dataApi = response.body()?.data.orEmpty()
+
+                    val dataApi =
+                        response.body()?.data.orEmpty()
 
                     daftarProduk.clear()
+
                     daftarProduk.addAll(
-                        dataApi.map { it.toModelTampilan() }
+                        dataApi.map {
+                            it.toModelTampilan()
+                        }
                     )
 
                     terapkanFilter()
 
                 } else {
+
                     tampilkanPesan(
-                        response.body()?.message ?: "Produk gagal dimuat"
+                        response.body()?.message
+                            ?: "Produk gagal dimuat"
                     )
                 }
 
             } catch (e: Exception) {
+
                 tampilkanPesan(
                     "Tidak dapat terhubung ke server: ${e.message}"
                 )
@@ -228,10 +298,11 @@ class ProdukUmkmActivity : AppCompatActivity() {
     }
 
     private fun ProdukUmkmDto.toModelTampilan(): ProdukUmkm {
+
         return ProdukUmkm(
             id = id_produk,
             namaProduk = nama_produk,
-            kategori = kategori_produk?.nama_kategori ?: "Tanpa kategori",
+            kategori = kategori_produk ?.nama_kategori ?: "Tanpa kategori",
             harga = harga.toDoubleOrNull() ?: 0.0,
             foto = foto,
             deskripsi = deskripsi,
@@ -242,11 +313,13 @@ class ProdukUmkmActivity : AppCompatActivity() {
     }
 
     private fun tampilkanPilihanKategori() {
+
         val pilihan = daftarKategori.toTypedArray()
 
         AlertDialog.Builder(this)
             .setTitle("Filter Kategori")
             .setItems(pilihan) { _, index ->
+
                 kategoriAktif = pilihan[index]
 
                 btnFilterKategori.text =
@@ -262,6 +335,7 @@ class ProdukUmkmActivity : AppCompatActivity() {
     }
 
     private fun tampilkanPilihanStatus() {
+
         val pilihan = arrayOf(
             "Semua Status",
             "Tersedia",
@@ -271,14 +345,23 @@ class ProdukUmkmActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle("Filter Status")
             .setItems(pilihan) { _, index ->
+
                 statusAktif = pilihan[index]
-                btnFilterStatus.text = "$statusAktif ▾"
+
+                btnFilterStatus.text =
+                    if (statusAktif == "Semua Status") {
+                        "Status ▾"
+                    } else {
+                        "$statusAktif ▾"
+                    }
+
                 terapkanFilter()
             }
             .show()
     }
 
     private fun tampilkanPilihanUrutan() {
+
         val pilihan = arrayOf(
             "Terbaru",
             "Nama A-Z",
@@ -289,14 +372,19 @@ class ProdukUmkmActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle("Urutkan Produk")
             .setItems(pilihan) { _, index ->
+
                 urutanAktif = pilihan[index]
-                btnFilterUrutan.text = "$urutanAktif ▾"
+
+                btnFilterUrutan.text =
+                    "$urutanAktif ▾"
+
                 terapkanFilter()
             }
             .show()
     }
 
     private fun terapkanFilter() {
+
         val kataKunci = edtCariProduk.text
             .toString()
             .trim()
@@ -323,19 +411,26 @@ class ProdukUmkmActivity : AppCompatActivity() {
         }.toMutableList()
 
         when (urutanAktif) {
+
             "Nama A-Z" ->
                 hasil.sortBy {
                     it.namaProduk.lowercase(Locale.ROOT)
                 }
 
             "Harga Terendah" ->
-                hasil.sortBy { it.harga }
+                hasil.sortBy {
+                    it.harga
+                }
 
             "Harga Tertinggi" ->
-                hasil.sortByDescending { it.harga }
+                hasil.sortByDescending {
+                    it.harga
+                }
 
             else ->
-                hasil.sortByDescending { it.id }
+                hasil.sortByDescending {
+                    it.id
+                }
         }
 
         adapterProduk.updateData(hasil)
@@ -345,6 +440,7 @@ class ProdukUmkmActivity : AppCompatActivity() {
     }
 
     private fun konfirmasiHapus(produk: ProdukUmkm) {
+
         AlertDialog.Builder(this)
             .setTitle("Hapus Produk")
             .setMessage(
@@ -352,49 +448,62 @@ class ProdukUmkmActivity : AppCompatActivity() {
             )
             .setNegativeButton("Batal", null)
             .setPositiveButton("Hapus") { _, _ ->
+
                 hapusProdukDariApi(produk)
             }
             .show()
     }
 
     private fun hapusProdukDariApi(produk: ProdukUmkm) {
+
         val accessToken = token()
 
         if (accessToken.isNullOrBlank()) {
+
             tampilkanPesan(
                 "Token tidak ditemukan. Silakan login kembali."
             )
+
             return
         }
 
         lifecycleScope.launch {
-            try {
-                val response = ApiClient.apiService.hapusProduk(
-                    authorization = "Bearer $accessToken",
-                    id = produk.id
-                )
 
-                if (response.isSuccessful &&
+            try {
+
+                val response =
+                    ApiClient.apiService.hapusProduk(
+                        authorization = "Bearer $accessToken",
+                        id = produk.id
+                    )
+
+                if (
+                    response.isSuccessful &&
                     response.body()?.success == true
                 ) {
+
                     tampilkanPesan(
-                        response.body()?.message ?: "Produk dihapus"
+                        response.body()?.message
+                            ?: "Produk dihapus"
                     )
 
                     muatProdukDariApi()
 
                 } else {
-                    val pesan = response.body()?.message
-                        ?: if (response.code() == 409) {
-                            "Produk masih memiliki data terkait."
-                        } else {
-                            "Produk gagal dihapus (HTTP ${response.code()})."
-                        }
+
+                    val pesan =
+                        response.body()?.message
+                            ?: if (response.code() == 409) {
+                                "Produk masih memiliki data terkait."
+                            } else {
+                                "Produk gagal dihapus (HTTP ${response.code()})."
+                            }
 
                     tampilkanPesan(pesan)
                 }
 
             } catch (e: Exception) {
+
                 tampilkanPesan(
                     "Penghapusan gagal: ${e.message}"
                 )
@@ -403,6 +512,7 @@ class ProdukUmkmActivity : AppCompatActivity() {
     }
 
     private fun tampilkanPesan(pesan: String) {
+
         Toast.makeText(
             this,
             pesan,
@@ -434,8 +544,11 @@ class ProdukUmkmActivity : AppCompatActivity() {
     }
 
     private fun bukaHalaman(halaman: Class<*>) {
+
         val intent = Intent(this, halaman)
+
         startActivity(intent)
+
         finish()
     }
 }

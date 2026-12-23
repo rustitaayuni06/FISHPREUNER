@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- PERMISSION -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
 
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -16,16 +21,27 @@
         android:theme="@style/Theme.FISHPREUNER"
         android:usesCleartextTraffic="true">
 
-        <!-- Dashboard Konsumen -->
+        <!-- DASHBOARD KONSUMEN -->
         <activity
             android:name=".DashboardKonsumenActivity"
             android:exported="false" />
 
+        <!-- JELAJAHI KONSUMEN -->
+        <activity
+            android:name=".JelajahiKonsumenActivity"
+            android:exported="false" />
+
+        <!-- PROFIL KONSUMEN -->
         <activity
             android:name=".ProfilKonsumenActivity"
             android:exported="false" />
 
-        <!-- Dashboard UMKM -->
+        <!-- LOKASI KONSUMEN -->
+        <activity
+            android:name=".LokasiKonsumenActivity"
+            android:exported="false" />
+
+        <!-- DASHBOARD UMKM -->
         <activity
             android:name=".DashboardUmkmActivity"
             android:exported="false" />
@@ -38,7 +54,7 @@
             android:name=".DetailProdukUmkmActivity"
             android:exported="false" />
 
-        <!-- Autentikasi -->
+        <!-- AUTENTIKASI -->
         <activity
             android:name=".RegisterActivity"
             android:exported="false" />
@@ -51,7 +67,7 @@
             android:name=".IntroActivity"
             android:exported="false" />
 
-        <!-- Halaman Utama -->
+        <!-- HALAMAN UTAMA -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -63,7 +79,7 @@
 
         </activity>
 
-        <!-- Pengelolaan Produk UMKM -->
+        <!-- PENGELOLAAN PRODUK UMKM -->
         <activity
             android:name=".TambahProdukUmkmActivity"
             android:exported="false" />
@@ -72,7 +88,7 @@
             android:name=".EditProdukUmkmActivity"
             android:exported="false" />
 
-        <!-- Pesanan dan Profil UMKM -->
+        <!-- PESANAN DAN PROFIL UMKM -->
         <activity
             android:name=".PesananUmkmActivity"
             android:exported="false" />
@@ -81,13 +97,18 @@
             android:name=".ProfilUmkmActivity"
             android:exported="false" />
 
-        <!-- Stok dan Batch Produk -->
+        <!-- STOK DAN BATCH PRODUK -->
         <activity
             android:name=".StokUmkmActivity"
             android:exported="false" />
 
         <activity
             android:name=".KelolaBatchActivity"
+            android:exported="false" />
+
+        <!-- HALAMAN KETERTELUSURAN UMKM -->
+        <activity
+            android:name=".KelolaKetertelusuranActivity"
             android:exported="false" />
 
         <activity
@@ -98,7 +119,7 @@
             android:name=".TambahBatchActivity"
             android:exported="false" />
 
-        <!-- Informasi Aplikasi -->
+        <!-- INFORMASI APLIKASI -->
         <activity
             android:name=".TentangFishpreunerActivity"
             android:exported="false" />
@@ -106,6 +127,63 @@
         <activity
             android:name=".TimPengembangActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".NotifikasiPesananActivity"
+            android:exported="false" />
+
+        <!-- DETAIL PRODUK KONSUMEN -->
+        <activity
+            android:name=".DetailProdukKonsumenActivity"
+            android:exported="false" />
+
+        <!-- KERANJANG KONSUMEN -->
+        <activity
+            android:name=".KeranjangKonsumenActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PesananKonsumenActivity"
+            android:exported="false" />
+
+        <!-- PEMINDAI QR KETERTELUSURAN -->
+        <activity
+            android:name=".ui.ScanQrKonsumenActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TransaksiKonsumenActivity"
+            android:exported="false" />
+
+        <!-- HASIL KETERTELUSURAN -->
+        <activity
+            android:name=".ui.HasilKetertelusuranActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DetailPesananUmkmActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PengaturanQrisActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".NotifikasiUmkmActivity"
+            android:exported="false" />
+
+        <!-- FILE PROVIDER -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+
+        </provider>
 
     </application>
 

@@ -6,10 +6,10 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object ApiClient {
 
-    // Alamat API Laravel di laptop melalui jaringan Wi-Fi.
-    private const val BASE_URL = "http://172.16.63.42:8000/api/"
+    // Alamat API Laravel melalui jaringan Wi-Fi.
+    private const val BASE_URL = "http://192.168.100.10:8000/api/"
 
-    // Membuat Retrofit satu kali dan menggunakan kembali ApiService.
+    // Membuat Retrofit satu kali.
     val apiService: ApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)

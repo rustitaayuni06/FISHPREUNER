@@ -1,5 +1,6 @@
 package com.example.fishpreuner.data.adapter
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -102,13 +103,26 @@ class StokProdukAdapter(
         holder.txtStokKedaluwarsa.text =
             "${produk.stok_kedaluwarsa} pak"
 
-        // Memuat foto produk.
+        // Memuat foto produk dari database Laravel.
+        val foto = produk.foto?.trim().orEmpty()
+
         Glide.with(holder.itemView.context)
-            .load(produk.foto)
-            .placeholder(R.drawable.ic_produk_24)
-            .error(R.drawable.ic_produk_24)
-            .centerCrop()
-            .into(holder.imgFotoProduk)
+            .clear(holder.imgFotoProduk)
+
+        if (foto.isNotBlank()) {
+            val urlFoto = buatUrlFoto(foto)
+
+            Glide.with(holder.itemView.context)
+                .load(urlFoto)
+                .placeholder(R.drawable.ic_produk_24)
+                .error(R.drawable.ic_produk_24)
+                .centerCrop()
+                .into(holder.imgFotoProduk)
+        } else {
+            holder.imgFotoProduk.setImageResource(
+                R.drawable.ic_produk_24
+            )
+        }
 
         // Aksi kelola batch dan hapus.
         holder.btnKelolaBatch.setOnClickListener {
@@ -118,6 +132,30 @@ class StokProdukAdapter(
         holder.btnHapus.setOnClickListener {
             onHapusClick(produk)
         }
+    }
+
+    private fun buatUrlFoto(foto: String): String {
+        val fotoBersih = foto.trim()
+
+        val pathFoto = if (
+            fotoBersih.startsWith("http://", ignoreCase = true) ||
+            fotoBersih.startsWith("https://", ignoreCase = true)
+        ) {
+            val uri = Uri.parse(fotoBersih)
+            uri.encodedPath.orEmpty()
+        } else {
+            fotoBersih
+        }
+
+        val pathAkhir = when {
+            pathFoto.startsWith("/storage/") -> pathFoto
+            pathFoto.startsWith("storage/") -> "/$pathFoto"
+            pathFoto.startsWith("/produk/") -> "/storage$pathFoto"
+            pathFoto.startsWith("produk/") -> "/storage/$pathFoto"
+            else -> "/storage/${pathFoto.trimStart('/')}"
+        }
+
+        return "http://192.168.100.10:8000$pathAkhir"
     }
 
     override fun getItemCount(): Int = daftarProduk.size

@@ -39,6 +39,8 @@ class ProfilUmkmActivity : AppCompatActivity() {
         aturNavigasi()
         aturLogout()
         aturPengaturanLokasi()
+        aturPengaturanQris()
+        aturPengaturanNotifikasi()
         aturInformasiAplikasi()
 
         btnEditProfil.setOnClickListener {
@@ -54,6 +56,26 @@ class ProfilUmkmActivity : AppCompatActivity() {
             .setOnClickListener {
                 startActivity(
                     Intent(this, LokasiUmkmActivity::class.java)
+                )
+            }
+    }
+
+    // Pengaturan QRIS UMKM
+    private fun aturPengaturanQris() {
+        findViewById<View>(R.id.btnPengaturanQris)
+            .setOnClickListener {
+                startActivity(
+                    Intent(this, PengaturanQrisActivity::class.java)
+                )
+            }
+    }
+
+    // Navigasi notifikasi UMKM
+    private fun aturPengaturanNotifikasi() {
+        findViewById<View>(R.id.btnPengaturanNotifikasi)
+            .setOnClickListener {
+                startActivity(
+                    Intent(this, NotifikasiUmkmActivity::class.java)
                 )
             }
     }
